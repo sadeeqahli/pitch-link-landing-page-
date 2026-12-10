@@ -106,6 +106,13 @@ const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
             >
               Reviews
             </a>
+            <a 
+              href="#agents" 
+              onClick={(e) => handleNavClick(e, 'agents')}
+              className="text-gray-300 hover:text-brand transition-colors text-sm font-medium"
+            >
+              Become an Agent
+            </a>
             <div className="relative group">
               <button className="text-gray-300 hover:text-brand transition-colors text-sm font-medium flex items-center gap-1">
                 Legal
@@ -171,6 +178,13 @@ const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
                 className="block px-3 py-2 text-base font-medium text-gray-300 hover:text-brand transition-colors"
               >
                 Reviews
+              </a>
+              <a 
+                href="#agents" 
+                onClick={(e) => handleNavClick(e, 'agents')} 
+                className="block px-3 py-2 text-base font-medium text-gray-300 hover:text-brand transition-colors"
+              >
+                Become an Agent
               </a>
               <div className="pt-2 border-t border-brand-border mt-2">
                 <p className="px-3 py-1 text-xs text-gray-500 font-semibold tracking-wider">LEGAL</p>

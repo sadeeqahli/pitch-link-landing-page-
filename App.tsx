@@ -7,6 +7,8 @@ import Founders from './components/Founders';
 import Reviews from './components/Reviews';
 import Footer from './components/Footer';
 import PaymentVerification from './src/pages/PaymentVerification';
+import AgentNetworkSection from './components/AgentNetworkSection';
+import AgentApp from './src/agent/AgentApp';
 import { PLAYER_FEATURES, OWNER_FEATURES, PLAYER_TESTIMONIALS, OWNER_TESTIMONIALS, ASSETS } from './constants';
 
 function App() {
@@ -19,7 +21,11 @@ function App() {
     };
 
     window.addEventListener('popstate', handleLocationChange);
-    return () => window.removeEventListener('popstate', handleLocationChange);
+    window.addEventListener('pitchlink:navigate', handleLocationChange);
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('pitchlink:navigate', handleLocationChange);
+    };
   }, []);
 
   // SEO Protection for hidden pages
@@ -46,6 +52,9 @@ function App() {
   // Simple Router
   if (currentPath === '/payment-verification') {
     return <PaymentVerification />;
+  }
+  if (currentPath === '/agents' || currentPath.startsWith('/agents/')) {
+    return <AgentApp />;
   }
 
   // View Data Configuration
@@ -131,6 +140,7 @@ function App() {
           listItems={viewData.showcase.listItems}
         />
         <Founders />
+        <AgentNetworkSection />
         <Reviews 
           testimonials={viewData.reviews.list}
           titleNormal={viewData.reviews.titleNormal}

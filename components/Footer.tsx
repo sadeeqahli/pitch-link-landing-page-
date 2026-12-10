@@ -39,6 +39,8 @@ const Footer: React.FC<FooterProps> = ({ onOwnerClick, playStoreLink }) => {
             <ul className="space-y-4 text-sm text-gray-400 font-light">
                 <li><a href="#features" className="hover:text-brand transition-colors">Features</a></li>
                 <li><a href={playStoreLink} target="_blank" rel="noreferrer" className="hover:text-brand transition-colors">Download App</a></li>
+                <li><a href="/agents" className="hover:text-brand transition-colors">Become an Agent</a></li>
+                <li><a href="/agents/login" className="hover:text-brand transition-colors">Agent Sign In</a></li>
                 <li>
                   <button onClick={(e) => { e.preventDefault(); onOwnerClick(); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-brand transition-colors text-left">
                     For Venue Owners

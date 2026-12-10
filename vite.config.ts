@@ -7,7 +7,17 @@ export default defineConfig({
 
   server: {
     port: 3000,
-    host: '0.0.0.0'
+    host: '0.0.0.0',
+    // Agent Portal API calls go to /api/v1 on this server and are forwarded to the
+    // backend, so local development needs no CORS setup. Set API_PROXY_TARGET if
+    // the backend isn't on http://localhost:3000 (start the backend first; Vite then
+    // moves this site to the next free port).
+    proxy: {
+      '/api': {
+        target: process.env.API_PROXY_TARGET || 'http://localhost:3000',
+        changeOrigin: true
+      }
+    }
   },
 
   preview: {
