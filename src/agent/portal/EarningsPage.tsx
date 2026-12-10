@@ -3,7 +3,7 @@ import { TrendingUp } from 'lucide-react';
 import { Alert, Badge, Empty, Pager, Paged, Spinner, Stat, card, cx, formatDateTime, inputClass, naira, useApi } from '../ui';
 import { PageTitle } from './PortalLayout';
 
-interface Entry { id: number; date: string; venueName: string; bookingRef: string; platformCommission: number; rate: number; amount: number; status: string; reversalReason: string | null }
+interface Entry { id: number; date: string; ownerId: number; ownerName: string; venueName: string; bookingRef: string; platformCommission: number; rate: number; amount: number; status: string; reversalReason: string | null }
 type Earnings = Paged<Entry> & { summary: { eligibleRevenue: number; earned: number; reversed: number } };
 interface Month { month: string; earned: number; reversed: number; bookings: number }
 
@@ -21,7 +21,7 @@ const EarningsPage: React.FC = () => {
 
   return (
     <>
-      <PageTitle title="Earnings" subtitle="Commission is credited to your wallet as soon as a booking at your venue is paid." />
+      <PageTitle title="Earnings" subtitle="Commission is credited to your wallet as soon as a booking at one of your pitch owners' venues is paid." />
 
       {monthly.data && monthly.data.length > 0 && (
         <div className={cx(card, 'p-5 mb-4 overflow-x-auto')}>
@@ -58,16 +58,16 @@ const EarningsPage: React.FC = () => {
       {loading && !data ? <Spinner /> : data && (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-            <Stat label="PitchLink commission on your venues" value={naira(data.summary.eligibleRevenue)} />
+            <Stat label="PitchLink commission on your owners' bookings" value={naira(data.summary.eligibleRevenue)} />
             <Stat label="You earned" value={naira(data.summary.earned)} accent />
             <Stat label="Reversed (refunds)" value={naira(data.summary.reversed)} />
           </div>
-          {data.items.length === 0 ? <Empty icon={<TrendingUp size={28} />} title="No commission yet">Commission appears here when a verified venue gets a paid booking.</Empty> : (
+          {data.items.length === 0 ? <Empty icon={<TrendingUp size={28} />} title="No commission yet">Commission appears here when a pitch owner you linked gets a paid booking.</Empty> : (
             <div className={cx(card, 'divide-y divide-[#1A1A1A]')}>
               {data.items.map((e) => (
                 <div key={e.id} className="flex items-center gap-4 p-4">
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold truncate">{e.venueName}</p>
+                    <p className="font-semibold truncate">{e.venueName} <span className="text-gray-500 font-normal">· {e.ownerName}</span></p>
                     <p className="text-xs text-gray-500">{formatDateTime(e.date)} · Booking {e.bookingRef} · {e.rate}% of {naira(e.platformCommission)}</p>
                     {e.reversalReason && <p className="text-xs text-red-300 mt-1">{e.reversalReason}</p>}
                   </div>

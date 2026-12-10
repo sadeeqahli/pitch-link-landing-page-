@@ -14,9 +14,9 @@ const ProgramPage: React.FC = () => {
   <PublicShell>
     <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-10">
       <p className="text-brand text-xs font-semibold uppercase tracking-widest">PitchLink Agent Network</p>
-      <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mt-3 max-w-3xl">Help football venues join PitchLink. Earn from every paid booking.</h1>
+      <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mt-3 max-w-3xl">Bring pitch owners to PitchLink. Earn from every paid booking.</h1>
       <p className="text-gray-400 text-lg font-light mt-5 max-w-2xl">
-        Agents introduce pitch owners to PitchLink and help them get started. For 12 months after a venue is verified, you earn a share of the commission PitchLink collects on its bookings, paid into your agent wallet as each booking is paid.
+        Agents onboard pitch owners to PitchLink. The owner registers in the PitchLink Host app and lists their own venues; you link them to your agent account. For 12 months you earn a share of the commission PitchLink collects on bookings at all their venues, paid into your agent wallet as each booking is paid.
       </p>
       <div className="flex flex-wrap gap-3 mt-8">
         <LinkButton to="/agents/apply">Apply now <ArrowRight size={16} /></LinkButton>
@@ -40,11 +40,11 @@ const ProgramPage: React.FC = () => {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div className={cx(card, 'p-6')}>
         <h2 className="text-xl font-bold mb-1">Commission</h2>
-        <p className="text-sm text-gray-400 mb-5">Your rate depends on how many of your venues had a paid booking in the last 30 days.</p>
+        <p className="text-sm text-gray-400 mb-5">Your rate depends on how many of your pitch owners had a paid booking in the last 30 days.</p>
         <table className="w-full text-sm">
-          <thead className="text-gray-500 text-xs uppercase tracking-wider"><tr><th className="text-left pb-2">Tier</th><th className="text-left pb-2">Active venues</th><th className="text-right pb-2">You earn</th></tr></thead>
+          <thead className="text-gray-500 text-xs uppercase tracking-wider"><tr><th className="text-left pb-2">Tier</th><th className="text-left pb-2">Active owners</th><th className="text-right pb-2">You earn</th></tr></thead>
           <tbody className="divide-y divide-[#1A1A1A]">
-            {tiers.map((t) => <tr key={t.name}><td className="py-3 font-semibold">{t.name}</td><td className="py-3 text-gray-400">{t.venues.replace(' active venues', '')}</td><td className="py-3 text-right text-brand font-bold">{t.rate}</td></tr>)}
+            {tiers.map((t) => <tr key={t.name}><td className="py-3 font-semibold">{t.name}</td><td className="py-3 text-gray-400">{t.owners}</td><td className="py-3 text-right text-brand font-bold">{t.rate}</td></tr>)}
           </tbody>
         </table>
         <p className="text-xs text-gray-500 mt-4">Percentages are of the platform commission PitchLink actually collects — not of the booking amount or the owner's revenue.</p>
@@ -53,7 +53,7 @@ const ProgramPage: React.FC = () => {
         <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><Calculator size={20} className="text-brand" /> Example month</h2>
         <dl className="space-y-3 text-sm">
           {[
-            ['Bookings at your venue', nairaShort(EXAMPLE.gmv)],
+            ["Bookings at your owner's venues", nairaShort(EXAMPLE.gmv)],
             [`PitchLink commission (${EXAMPLE.platformRate}%)`, nairaShort(EXAMPLE.platformCommission)],
             [`Your share at ${tiers[0]?.name ?? 'Standard'} tier (${standard}%)`, nairaShort(exampleEarnings)],
           ].map(([k, v], i) => (

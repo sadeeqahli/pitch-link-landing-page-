@@ -7,9 +7,7 @@ import LoginPage from './pages/LoginPage';
 import ProgramPage from './pages/ProgramPage';
 import PortalLayout from './portal/PortalLayout';
 import OverviewPage from './portal/OverviewPage';
-import { LeadsPage, NewLeadPage } from './portal/LeadsPage';
-import LeadDetailPage from './portal/LeadDetailPage';
-import VenuesPage from './portal/VenuesPage';
+import { LinkOwnerPage, OwnerDetailPage, OwnersPage } from './portal/OwnersPage';
 import EarningsPage from './portal/EarningsPage';
 import WalletPage, { BankPage } from './portal/WalletPage';
 import NotificationsPage from './portal/NotificationsPage';
@@ -36,13 +34,12 @@ const TITLES: Record<string, string> = {
 
 const portalPage = (path: string): React.ReactNode => {
   const sub = path.slice('/agents/portal'.length) || '/';
-  const lead = sub.match(/^\/leads\/(\d+)$/);
-  if (lead) return <LeadDetailPage key={lead[1]} id={lead[1]} />;
+  const owner = sub.match(/^\/owners\/(\d+)$/);
+  if (owner) return <OwnerDetailPage key={owner[1]} id={owner[1]} />;
   switch (sub) {
     case '/': return <OverviewPage />;
-    case '/leads': return <LeadsPage />;
-    case '/leads/new': return <NewLeadPage />;
-    case '/venues': return <VenuesPage />;
+    case '/owners': return <OwnersPage />;
+    case '/owners/link': return <LinkOwnerPage />;
     case '/earnings': return <EarningsPage />;
     case '/wallet': return <WalletPage />;
     case '/bank': return <BankPage />;

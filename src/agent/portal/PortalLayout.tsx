@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Bell, Building2, ClipboardList, Home, Landmark, LogOut, TrendingUp, User, Wallet } from 'lucide-react';
+import { Bell, Home, Landmark, LogOut, TrendingUp, User, Users, Wallet } from 'lucide-react';
 import { ASSETS } from '../../../constants';
 import { api } from '../api';
 import { linkTo, navigate } from '../router';
@@ -11,9 +11,8 @@ export const NOTIFICATIONS_CHANGED = 'pitchlink:notifications-changed';
 
 export const NAV = [
   { to: '/agents/portal', label: 'Overview', icon: Home, mobile: true },
-  { to: '/agents/portal/leads', label: 'Leads', icon: ClipboardList, mobile: true },
-  { to: '/agents/portal/venues', label: 'Venues', icon: Building2, mobile: true },
-  { to: '/agents/portal/earnings', label: 'Earnings', icon: TrendingUp, mobile: false },
+  { to: '/agents/portal/owners', label: 'Pitch owners', icon: Users, mobile: true },
+  { to: '/agents/portal/earnings', label: 'Earnings', icon: TrendingUp, mobile: true },
   { to: '/agents/portal/wallet', label: 'Wallet', icon: Wallet, mobile: true },
   { to: '/agents/portal/bank', label: 'Bank details', icon: Landmark, mobile: false },
   { to: '/agents/portal/notifications', label: 'Notifications', icon: Bell, mobile: false },
@@ -85,7 +84,6 @@ const PortalLayout: React.FC<{ path: string; children: React.ReactNode }> = ({ p
           <a href="/agents/portal/notifications" onClick={linkTo('/agents/portal/notifications')} className="relative p-2 text-gray-300" aria-label="Notifications">
             <Bell size={20} />{unread > 0 && <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-brand" />}
           </a>
-          <a href="/agents/portal/earnings" onClick={linkTo('/agents/portal/earnings')} className="p-2 text-gray-300" aria-label="Earnings"><TrendingUp size={20} /></a>
           <a href="/agents/portal/bank" onClick={linkTo('/agents/portal/bank')} className="p-2 text-gray-300" aria-label="Bank details"><Landmark size={20} /></a>
         </div>
       </header>
@@ -98,7 +96,7 @@ const PortalLayout: React.FC<{ path: string; children: React.ReactNode }> = ({ p
         {NAV.filter((n) => n.mobile).map(({ to, label, icon: Icon }) => (
           <a key={to} href={to} onClick={linkTo(to)}
             className={cx('flex flex-col items-center gap-1 py-2.5 text-[11px]', isActive(path, to) ? 'text-brand' : 'text-gray-500')}>
-            <Icon size={20} />{label}
+            <Icon size={20} />{label === 'Pitch owners' ? 'Owners' : label}
           </a>
         ))}
       </nav>

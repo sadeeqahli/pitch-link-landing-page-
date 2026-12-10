@@ -17,10 +17,10 @@ const AgentNetworkSection: React.FC = () => {
           <Handshake size={14} /> PitchLink Agent Network
         </div>
         <h3 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
-          Know a pitch? <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-teal-400">Get paid for it.</span>
+          Know a pitch owner? <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-teal-400">Get paid for it.</span>
         </h3>
         <p className="mt-5 text-gray-400 text-lg font-light max-w-2xl mx-auto">
-          Bring football venues onto PitchLink and earn a share of our commission on every paid booking they get, for 12 months.
+          Onboard pitch owners to PitchLink and earn a share of our commission on every paid booking at their venues, for 12 months.
         </p>
       </motion.div>
 
@@ -40,7 +40,7 @@ const AgentNetworkSection: React.FC = () => {
           <div key={t.name} className="bg-[#0A0A0A] border border-[#1A1A1A] rounded-2xl p-6 text-center">
             <p className="text-gray-400 text-sm">{t.name}</p>
             <p className="text-4xl font-bold text-white my-2">{t.rate}</p>
-            <p className="text-xs text-gray-500">of PitchLink's commission · {t.venues}</p>
+            <p className="text-xs text-gray-500">of PitchLink's commission · {t.owners} active owners</p>
           </div>
         ))}
       </div>

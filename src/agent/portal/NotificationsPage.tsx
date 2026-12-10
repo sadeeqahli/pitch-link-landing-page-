@@ -26,7 +26,7 @@ const NotificationsPage: React.FC = () => {
       <PageTitle title="Notifications" action={hasUnread && <Button variant="secondary" onClick={markAll} loading={busy}>Mark all as read</Button>} />
       {error && <Alert tone="error">{error}</Alert>}
       {loading && !data ? <Spinner /> : data && data.items.length === 0 ? (
-        <Empty icon={<Bell size={28} />} title="No notifications yet">Updates on your leads, venues and withdrawals will appear here.</Empty>
+        <Empty icon={<Bell size={28} />} title="No notifications yet">Updates on your pitch owners, earnings and withdrawals will appear here.</Empty>
       ) : data && (
         <>
           <div className={cx(card, 'divide-y divide-[#1A1A1A]')}>
