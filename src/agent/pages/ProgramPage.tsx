@@ -16,7 +16,7 @@ const ProgramPage: React.FC = () => {
       <p className="text-brand text-xs font-semibold uppercase tracking-widest">PitchLink Agent Network</p>
       <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mt-3 max-w-3xl">Bring pitch owners to PitchLink. Earn from every paid booking.</h1>
       <p className="text-gray-400 text-lg font-light mt-5 max-w-2xl">
-        Agents onboard pitch owners to PitchLink. The owner registers in the PitchLink Host app and lists their own venues; you link them to your agent account. For 12 months you earn a share of the commission PitchLink collects on bookings at all their venues, paid into your agent wallet as each booking is paid.
+        Agents onboard pitch owners to PitchLink. The owner registers in the PitchLink Host app and lists their own venues; you link them to your agent account. For life, you earn a share of the commission PitchLink collects on bookings at all their venues, paid into your agent wallet as each booking is paid.
       </p>
       <div className="flex flex-wrap gap-3 mt-8">
         <LinkButton to="/agents/apply">Apply now <ArrowRight size={16} /></LinkButton>

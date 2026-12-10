@@ -13,10 +13,9 @@ export interface OwnerRow {
   ownerPhone: string | null;
   ownerJoinedAt: string;
   venueCount: number;
-  status: 'ACTIVE' | 'EXPIRED' | 'REVOKED';
+  status: 'ACTIVE' | 'REVOKED';
   method: 'OTP' | 'ADMIN';
   linkedAt: string;
-  commissionEndsAt: string;
   statusReason: string | null;
   paidBookings: number;
   lastPaidBookingAt: string | null;
@@ -46,7 +45,7 @@ export const OwnersPage: React.FC = () => {
     <>
       <PageTitle
         title="Pitch owners"
-        subtitle="Owners you onboarded. You earn on paid bookings at all their venues for 12 months from linking."
+        subtitle="Owners you onboarded. You earn on paid bookings at all their venues for as long as they're linked to you."
         action={<LinkButton to="/agents/portal/owners/link"><UserPlus size={16} /> Link a pitch owner</LinkButton>}
       />
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
@@ -57,7 +56,6 @@ export const OwnersPage: React.FC = () => {
         <select className={cx(inputClass, 'sm:max-w-[220px]')} value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>
           <option value="">All owners</option>
           <option value="ACTIVE">Earning</option>
-          <option value="EXPIRED">12 months ended</option>
           <option value="REVOKED">Unlinked</option>
         </select>
       </div>
@@ -75,7 +73,7 @@ export const OwnersPage: React.FC = () => {
             <table className={cx(card, 'w-full text-sm')}>
               <thead className="text-xs text-gray-500 uppercase tracking-wider">
                 <tr className="border-b border-[#1A1A1A]">
-                  {['Owner', 'Venues', 'Status', 'Commission period', 'Paid bookings', 'Your earnings'].map((h, i) => (
+                  {['Owner', 'Venues', 'Status', 'Linked on', 'Paid bookings', 'Your earnings'].map((h, i) => (
                     <th key={h} className={cx('px-4 py-3 font-medium', i >= 4 ? 'text-right' : 'text-left')}>{h}</th>
                   ))}
                 </tr>
@@ -89,7 +87,7 @@ export const OwnersPage: React.FC = () => {
                     </td>
                     <td className="px-4 py-3 text-gray-300">{o.venueCount}</td>
                     <td className="px-4 py-3"><Badge status={o.status} /></td>
-                    <td className="px-4 py-3 text-gray-300">{formatDate(o.linkedAt)} – {formatDate(o.commissionEndsAt)}</td>
+                    <td className="px-4 py-3 text-gray-300">{formatDate(o.linkedAt)}</td>
                     <td className="px-4 py-3 text-right text-gray-300">{o.paidBookings}</td>
                     <td className="px-4 py-3 text-right font-semibold text-brand">{naira(o.earnings)}</td>
                   </tr>
@@ -106,7 +104,7 @@ export const OwnersPage: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-3 mt-3 text-sm">
                   <div><p className="text-xs text-gray-500">Your earnings</p><p className="font-semibold text-brand">{naira(o.earnings)}</p></div>
-                  <div><p className="text-xs text-gray-500">Commission until</p><p>{formatDate(o.commissionEndsAt)}</p></div>
+                  <div><p className="text-xs text-gray-500">Linked on</p><p>{formatDate(o.linkedAt)}</p></div>
                 </div>
               </a>
             ))}
@@ -192,7 +190,7 @@ export const LinkOwnerPage: React.FC = () => {
           <p>1. Help the owner download the <span className="text-white">PitchLink Host</span> app and register with their own email. Never register for them or ask for their password.</p>
           <p>2. The owner adds their venues and pitches in the Host app. You don't add venues; every venue they add counts for you.</p>
           <p>3. Link them here within 30 days of them registering. Owners who were already on PitchLink can't be linked.</p>
-          <p>4. From the moment they're linked, you earn on their paid bookings for 12 months.</p>
+          <p>4. From the moment they're linked, you earn on their paid bookings for life, with no end date.</p>
         </div>
       </div>
     </>
@@ -215,17 +213,16 @@ export const OwnerDetailPage: React.FC<{ id: string }> = ({ id }) => {
 
       {justLinked && o.status === 'ACTIVE' && (
         <div className="mb-4"><Alert tone="success" title="Owner linked">
-          You now earn on paid bookings at all of {o.ownerName}'s venues until {formatDate(o.commissionEndsAt)}, including venues they add later.
+          You now earn on paid bookings at all of {o.ownerName}'s venues for life, including venues they add later.
         </Alert></div>
       )}
       {o.status === 'REVOKED' && <div className="mb-4"><Alert tone="error" title="Unlinked by PitchLink">{o.statusReason ?? 'This owner no longer earns you commission.'}</Alert></div>}
-      {o.status === 'EXPIRED' && <div className="mb-4"><Alert tone="info">Your 12-month commission period for this owner has ended. Their venues stay on PitchLink.</Alert></div>}
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <Stat label="Your earnings" value={naira(o.earnings)} accent />
         <Stat label="Paid bookings" value={o.paidBookings} hint={o.lastPaidBookingAt ? `Last on ${formatDate(o.lastPaidBookingAt)}` : 'None yet'} />
         <Stat label="Linked on" value={formatDate(o.linkedAt)} hint={o.method === 'ADMIN' ? 'Linked by PitchLink' : 'Confirmed by the owner'} />
-        <Stat label="Commission until" value={formatDate(o.commissionEndsAt)} />
+        <Stat label="Commission" value="Lifetime" hint="No end date while linked" />
       </div>
 
       <div className={cx(card, 'mt-4')}>

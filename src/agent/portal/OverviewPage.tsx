@@ -54,7 +54,7 @@ const OverviewPage: React.FC = () => {
             ].map(([k, v]) => <div key={k as string}><p className="text-3xl font-bold">{v}</p><p className="text-xs text-gray-500 mt-1">{k}</p></div>)}
           </div>
           <p className="text-xs text-gray-500 mt-5 border-t border-[#1A1A1A] pt-4">
-            You earn on paid bookings at every venue your pitch owners list, for 12 months from the day you link each owner. Owners add their own venues in the PitchLink Host app.
+            You earn on paid bookings at every venue your pitch owners list, for life, from the day you link each owner. Owners add their own venues in the PitchLink Host app.
           </p>
         </div>
 

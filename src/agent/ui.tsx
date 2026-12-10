@@ -83,7 +83,7 @@ const TONES: Record<string, string> = {
 /** Agent-facing names for every status the API returns. */
 const STATUS: Record<string, [string, keyof typeof TONES]> = {
   APPROVED: ['Approved', 'green'], REJECTED: ['Rejected', 'red'], SUSPENDED: ['Suspended', 'red'],
-  ACTIVE: ['Earning', 'green'], EXPIRED: ['12 months ended', 'gray'], REVOKED: ['Unlinked', 'red'],
+  ACTIVE: ['Earning', 'green'], REVOKED: ['Unlinked', 'red'],
   CREDITED: ['Credited', 'green'], REVERSED: ['Reversed', 'red'],
   PENDING: ['Pending', 'amber'], FAILED: ['Not verified', 'red'],
   STANDARD: ['Standard', 'gray'], GROWTH: ['Growth', 'blue'], ELITE: ['Elite', 'purple'],

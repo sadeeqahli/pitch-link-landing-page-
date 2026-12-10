@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, Landmark } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDownLeft, ArrowUpRight, Landmark, Loader2 } from 'lucide-react';
 import { api, errorText } from '../api';
-import { NIGERIAN_BANKS } from '../content';
 import { linkTo } from '../router';
 import { Alert, Badge, Button, Field, LinkButton, Modal, Pager, Paged, Spinner, Stat, card, cx, formatDateTime, inputClass, naira, useApi } from '../ui';
 import { PageTitle } from './PortalLayout';
@@ -11,7 +10,7 @@ export const MIN_WITHDRAWAL = 2000;
 interface WalletSummary { availableBalance: number; pendingWithdrawals: number; pendingWithdrawalCount: number; totalEarned: number; totalReversed: number; totalWithdrawn: number; netEarnings: number }
 interface Txn { id: number; date: string; type: string; direction: 'CREDIT' | 'DEBIT'; amount: number; balanceAfter: number; reference: string; description: string | null }
 interface Withdrawal { id: number; reference: string; amount: number; status: string; bankName: string; accountNumber: string; requestedAt: string; reviewedAt: string | null; paymentReference: string | null; rejectionReason: string | null }
-export interface Bank { bankName: string; bankCode: string | null; accountName: string; accountNumber: string; verificationStatus: string; verifiedAt: string | null }
+export interface Bank { bankName: string; bankCode: string | null; accountName: string; accountNumber: string; verificationStatus: string; verifiedAt: string | null; autoVerified?: boolean }
 
 const WalletPage: React.FC = () => {
   const wallet = useApi<WalletSummary>('/agent/wallet');
@@ -167,7 +166,8 @@ export const BankPage: React.FC = () => {
             </div>
             <Badge status={bank.verificationStatus} label={bank.verificationStatus === 'VERIFIED' ? 'Verified' : bank.verificationStatus === 'PENDING' ? 'Awaiting verification' : undefined} />
           </div>
-          {bank.verificationStatus === 'PENDING' && <p className="text-sm text-gray-400 mt-4">An admin will check these details before your first withdrawal.</p>}
+          {bank.verificationStatus === 'VERIFIED' && bank.autoVerified && <p className="text-sm text-gray-400 mt-4">Checked with your bank: the account name matches your agent account.</p>}
+          {bank.verificationStatus === 'PENDING' && <p className="text-sm text-gray-400 mt-4">The account name doesn't match your agent account, so an admin will review it before your first withdrawal.</p>}
           {bank.verificationStatus === 'FAILED' && <div className="mt-4"><Alert tone="error">These details couldn't be verified. Please check them and save again.</Alert></div>}
           <Button variant="secondary" className="mt-5" onClick={() => setEditing(true)}>Change bank details</Button>
         </div>
@@ -179,22 +179,61 @@ export const BankPage: React.FC = () => {
   );
 };
 
+interface BankOption { name: string; code: string }
+interface Resolved { bankName: string; bankCode: string; accountNumber: string; accountName: string; nameMatches: boolean; registeredName: string }
+
+/**
+ * The agent picks a bank and types the account number; the account name is
+ * looked up from the bank (via Monnify) and can't be typed in.
+ */
 const BankForm: React.FC<{ initial: Bank | null; onCancel?: () => void; onSaved: () => void }> = ({ initial, onCancel, onSaved }) => {
-  const [bankName, setBankName] = useState(initial?.bankName ?? '');
-  const [accountName, setAccountName] = useState(initial?.accountName ?? '');
+  const { data: banks, error: banksError, loading: banksLoading } = useApi<BankOption[]>('/agent/banks');
+  const [search, setSearch] = useState('');
+  const [bankCode, setBankCode] = useState(initial?.bankCode ?? '');
   const [accountNumber, setAccountNumber] = useState('');
+  const [resolved, setResolved] = useState<Resolved | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [checkErr, setCheckErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const lastCheck = useRef(0);
+
+  const shown = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = banks ?? [];
+    const hits = q ? list.filter((b) => b.name.toLowerCase().includes(q)) : list;
+    const chosen = list.find((b) => b.code === bankCode);
+    return chosen && !hits.includes(chosen) ? [chosen, ...hits] : hits;
+  }, [banks, search, bankCode]);
+
+  // Look the account up as soon as there's a bank and 10 digits.
+  useEffect(() => {
+    setResolved(null);
+    setCheckErr(null);
+    setChecking(false);
+    if (!bankCode || !/^\d{10}$/.test(accountNumber)) return;
+    const id = ++lastCheck.current;
+    setChecking(true);
+    const t = setTimeout(async () => {
+      try {
+        const r = await api<Resolved>('POST', '/agent/bank-account/verify', { bankCode, accountNumber });
+        if (id === lastCheck.current) setResolved(r);
+      } catch (e) {
+        if (id === lastCheck.current) setCheckErr(errorText(e));
+      } finally {
+        if (id === lastCheck.current) setChecking(false);
+      }
+    }, 400);
+    return () => clearTimeout(t);
+  }, [bankCode, accountNumber]);
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!resolved) return;
     setErr(null);
-    if (!bankName) return setErr('Choose your bank');
-    if (accountName.trim().length < 3) return setErr('Enter the account name exactly as it appears at your bank');
-    if (!/^\d{10}$/.test(accountNumber)) return setErr('Account number must be 10 digits');
     setBusy(true);
     try {
-      await api('PUT', '/agent/bank-account', { bankName, accountName: accountName.trim(), accountNumber });
+      await api('PUT', '/agent/bank-account', { bankCode, accountNumber });
       onSaved();
     } catch (e) { setErr(errorText(e)); } finally { setBusy(false); }
   };
@@ -202,17 +241,29 @@ const BankForm: React.FC<{ initial: Bank | null; onCancel?: () => void; onSaved:
   return (
     <form onSubmit={save} className={cx(card, 'p-6 max-w-xl space-y-5')}>
       {err && <Alert tone="error">{err}</Alert>}
-      {initial && <Alert tone="warning">Saving new details sends them back for admin verification. You can't withdraw until they're verified again.</Alert>}
+      {banksError && <Alert tone="error">{banksError}</Alert>}
+      {initial && <Alert tone="warning">Saving new details replaces your current account. If the name doesn't match yours, you can't withdraw until an admin approves it.</Alert>}
       <Field label="Bank" required>
-        <select className={inputClass} value={bankName} onChange={(e) => setBankName(e.target.value)}>
-          <option value="">Choose…</option>
-          {NIGERIAN_BANKS.map((b) => <option key={b} value={b}>{b}</option>)}
+        <input className={cx(inputClass, 'mb-2')} placeholder={banksLoading ? 'Loading banks…' : 'Search banks'} value={search} onChange={(e) => setSearch(e.target.value)} disabled={!banks} />
+        <select className={inputClass} value={bankCode} onChange={(e) => setBankCode(e.target.value)} disabled={!banks}>
+          <option value="">{shown.length ? 'Choose…' : 'No bank matches your search'}</option>
+          {shown.map((b) => <option key={b.code} value={b.code}>{b.name}</option>)}
         </select>
       </Field>
-      <Field label="Account number" required><input className={cx(inputClass, 'font-mono')} inputMode="numeric" maxLength={10} value={accountNumber} onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, ''))} /></Field>
-      <Field label="Account name" required hint="Must match the name on your agent account."><input className={inputClass} value={accountName} onChange={(e) => setAccountName(e.target.value)} /></Field>
+      <Field label="Account number" required>
+        <input className={cx(inputClass, 'font-mono')} inputMode="numeric" maxLength={10} value={accountNumber} onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, ''))} />
+      </Field>
+      <Field label="Account name" hint="Filled in from your bank. It must match the name on your agent account.">
+        <div className={cx(inputClass, 'flex items-center gap-2 min-h-[2.75rem]', !resolved && 'text-gray-500')}>
+          {checking ? <><Loader2 size={16} className="animate-spin" /> Checking with your bank…</> : resolved ? resolved.accountName : 'Choose a bank and enter 10 digits'}
+        </div>
+      </Field>
+      {checkErr && <Alert tone="error">{checkErr}</Alert>}
+      {resolved && (resolved.nameMatches
+        ? <Alert tone="success">This account is in your name. It will be verified as soon as you save.</Alert>
+        : <Alert tone="warning" title="Name doesn't match">This account is in the name {resolved.accountName}, but your agent account is {resolved.registeredName}. You can still save it, but an admin must approve it before you can withdraw.</Alert>)}
       <div className="flex gap-3">
-        <Button type="submit" loading={busy}>Save bank details</Button>
+        <Button type="submit" loading={busy} disabled={!resolved || checking}>Save bank details</Button>
         {onCancel && <Button type="button" variant="ghost" onClick={onCancel}>Cancel</Button>}
       </div>
     </form>

@@ -20,7 +20,7 @@ const AgentNetworkSection: React.FC = () => {
           Know a pitch owner? <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-teal-400">Get paid for it.</span>
         </h3>
         <p className="mt-5 text-gray-400 text-lg font-light max-w-2xl mx-auto">
-          Onboard pitch owners to PitchLink and earn a share of our commission on every paid booking at their venues, for 12 months.
+          Onboard pitch owners to PitchLink and earn a share of our commission on every paid booking at their venues, for life.
         </p>
       </motion.div>
 
