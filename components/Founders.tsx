@@ -34,7 +34,7 @@ const Founders: React.FC = () => {
               <div className="mb-8">
                 <h4 className="text-3xl md:text-4xl font-bold text-white mb-3">Abubakar Hamisu Nasir Ahli</h4>
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-brand font-semibold text-lg">Co-Founder & Co-CEO, PitchLink</span>
+                  <span className="text-brand font-semibold text-lg">Co-Founder & CEO, PitchLink</span>
                   <span className="text-gray-500 text-sm hidden sm:inline">|</span>
                   <span className="text-gray-400 text-sm">Known publicly as: <strong className="text-gray-300">SadeeqAhli</strong></span>
                 </div>
@@ -68,7 +68,7 @@ const Founders: React.FC = () => {
             <div className="w-full bg-[#0A0A0A] p-8 lg:p-12 rounded-2xl border border-[#1A1A1A] hover:border-brand/30 transition-colors flex flex-col justify-center">
               <div className="mb-8">
                 <h4 className="text-3xl md:text-4xl font-bold text-white mb-3">Aiman Samir</h4>
-                <span className="text-brand font-semibold text-lg">Co-Founder & Co-CEO, PitchLink</span>
+                <span className="text-brand font-semibold text-lg">Founder & COO, PitchLink</span>
               </div>
               <div className="space-y-5 text-gray-400 leading-relaxed font-light text-lg">
                 <p>
