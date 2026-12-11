@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ASSETS } from '../constants';
 
 const Founders: React.FC = () => {
   return (
@@ -28,20 +27,10 @@ const Founders: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="flex flex-col lg:flex-row gap-8 items-stretch"
+            className="flex flex-col gap-8"
           >
-            {/* Image Side */}
-            <div className="w-full lg:w-1/3 relative rounded-2xl overflow-hidden border border-[#222] shadow-[0_0_40px_rgba(0,0,0,0.5)] aspect-[4/5] group flex-shrink-0">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent z-10 pointer-events-none"></div>
-              <img 
-                src={ASSETS.SADEEQ_IMG} 
-                alt="Abubakar Hamisu Nasir Ahli (SadeeqAhli) - Co-Founder & Co-CEO" 
-                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-            
             {/* Bio Side */}
-            <div className="w-full lg:w-2/3 bg-[#0A0A0A] p-8 lg:p-12 rounded-2xl border border-[#1A1A1A] hover:border-brand/30 transition-colors flex flex-col justify-center">
+            <div className="w-full bg-[#0A0A0A] p-8 lg:p-12 rounded-2xl border border-[#1A1A1A] hover:border-brand/30 transition-colors flex flex-col justify-center">
               <div className="mb-8">
                 <h4 className="text-3xl md:text-4xl font-bold text-white mb-3">Abubakar Hamisu Nasir Ahli</h4>
                 <div className="flex flex-wrap items-center gap-3">
@@ -55,13 +44,13 @@ const Founders: React.FC = () => {
                   Abubakar Hamisu Nasir Ahli, widely known as SadeeqAhli, is a Nigerian entrepreneur, technology builder, and systems-oriented founder focused on creating scalable digital platforms that solve real-world problems.
                 </p>
                 <p>
-                  He is the Co-Founder and Co-CEO of PitchLink, a sports technology company building digital infrastructure for football and grassroots sports. Through PitchLink, he is helping modernize how players discover, access, and interact with football facilities and communities.
+                  He is the Co-Founder and CEO of PitchLink, a sports technology company building digital infrastructure for football and grassroots sports. Through PitchLink, he is helping modernize how players discover, access, and interact with football facilities and communities.
                 </p>
                 <p>
                   SadeeqAhli is focused on building technology-driven businesses with long-term ambitions across Africa and beyond. His interests include technology, sports ecosystems, infrastructure, industrial systems, and scalable platform businesses.
                 </p>
                 <p>
-                  As Co-CEO, he is focused on product vision, technology, business strategy, growth, and the long-term direction of PitchLink.
+                  As CEO, he is focused on product vision, technology, business strategy, growth, and the long-term direction of PitchLink.
                 </p>
               </div>
             </div>
@@ -73,30 +62,20 @@ const Founders: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="flex flex-col lg:flex-row-reverse gap-8 items-stretch"
+            className="flex flex-col gap-8"
           >
-            {/* Image Side */}
-            <div className="w-full lg:w-1/3 relative rounded-2xl overflow-hidden border border-[#222] shadow-[0_0_40px_rgba(0,0,0,0.5)] aspect-[4/5] group flex-shrink-0">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent z-10 pointer-events-none"></div>
-              <img 
-                src={ASSETS.AIMAN_IMG} 
-                alt="Aiman Samir - Co-Founder & Co-CEO" 
-                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-            
             {/* Bio Side */}
-            <div className="w-full lg:w-2/3 bg-[#0A0A0A] p-8 lg:p-12 rounded-2xl border border-[#1A1A1A] hover:border-brand/30 transition-colors flex flex-col justify-center">
+            <div className="w-full bg-[#0A0A0A] p-8 lg:p-12 rounded-2xl border border-[#1A1A1A] hover:border-brand/30 transition-colors flex flex-col justify-center">
               <div className="mb-8">
                 <h4 className="text-3xl md:text-4xl font-bold text-white mb-3">Aiman Samir</h4>
                 <span className="text-brand font-semibold text-lg">Co-Founder & Co-CEO, PitchLink</span>
               </div>
               <div className="space-y-5 text-gray-400 leading-relaxed font-light text-lg">
                 <p>
-                  Aiman Samir is the Co-Founder and Co-CEO of PitchLink, working alongside Abubakar Hamisu Nasir Ahli to build the future of grassroots football infrastructure.
+                  Aiman Samir is the Founder and COO of PitchLink, working alongside Abubakar Hamisu Nasir Ahli to build the future of grassroots football infrastructure.
                 </p>
                 <p>
-                  As a co-founder, Aiman contributes to the strategic development, execution, and growth of PitchLink, helping transform the platform from a football pitch-booking solution into a broader sports ecosystem.
+                  As a founder, Aiman contributes to the strategic development, execution, and growth of PitchLink, helping transform the platform from a football pitch-booking solution into a broader sports ecosystem.
                 </p>
                 <p>
                   Together, Abubakar Hamisu Nasir Ahli and Aiman Samir lead PitchLink with a shared vision of building technology that makes football more accessible, connected, and organized.
