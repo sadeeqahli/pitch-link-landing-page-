@@ -21,7 +21,7 @@ const EarningsPage: React.FC = () => {
 
   return (
     <>
-      <PageTitle title="Earnings" subtitle="Commission is credited to your wallet as soon as a booking at one of your pitch owners' venues is paid." />
+      <PageTitle title="Earnings" subtitle="You earn your tier's percentage of PitchLink's net revenue (after payment processing fees and other charges) on each paid booking at your pitch owners' venues. It is credited to your wallet as soon as the booking is paid." />
 
       {monthly.data && monthly.data.length > 0 && (
         <div className={cx(card, 'p-5 mb-4 overflow-x-auto')}>
@@ -58,7 +58,7 @@ const EarningsPage: React.FC = () => {
       {loading && !data ? <Spinner /> : data && (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-            <Stat label="PitchLink commission on your owners' bookings" value={naira(data.summary.eligibleRevenue)} />
+            <Stat label="PitchLink net revenue on your owners' bookings" value={naira(data.summary.eligibleRevenue)} />
             <Stat label="You earned" value={naira(data.summary.earned)} accent />
             <Stat label="Reversed (refunds)" value={naira(data.summary.reversed)} />
           </div>
@@ -68,7 +68,7 @@ const EarningsPage: React.FC = () => {
                 <div key={e.id} className="flex items-center gap-4 p-4">
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold truncate">{e.venueName} <span className="text-gray-500 font-normal">· {e.ownerName}</span></p>
-                    <p className="text-xs text-gray-500">{formatDateTime(e.date)} · Booking {e.bookingRef} · {e.rate}% of {naira(e.platformCommission)}</p>
+                    <p className="text-xs text-gray-500">{formatDateTime(e.date)} · Booking {e.bookingRef} · {e.rate}% of {naira(e.platformCommission)} net revenue</p>
                     {e.reversalReason && <p className="text-xs text-red-300 mt-1">{e.reversalReason}</p>}
                   </div>
                   <div className="text-right">

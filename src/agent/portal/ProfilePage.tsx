@@ -87,7 +87,7 @@ const ProfilePage: React.FC = () => {
       <PageTitle title="Profile" action={<Button variant="ghost" onClick={signOut} icon={<LogOut size={16} />}>Sign out</Button>} />
       <div className={cx(card, 'p-6 mb-4 flex flex-wrap gap-x-10 gap-y-4 text-sm')}>
         <div><p className="text-xs text-gray-500">Agent ID</p><p className="font-mono text-lg">{agent.agentCode}</p></div>
-        <div><p className="text-xs text-gray-500">Tier</p><div className="mt-1"><Badge status={agent.tier} /> <span className="ml-1">{Number(agent.commissionRate)}%</span></div></div>
+        <div><p className="text-xs text-gray-500">Tier</p><div className="mt-1"><Badge status={agent.tier} /> <span className="ml-1">{Number(agent.commissionRate)}% of PitchLink's net revenue</span></div></div>
         <div><p className="text-xs text-gray-500">Agent since</p><p className="mt-1">{formatDate(agent.approvedAt ?? agent.createdAt)}</p></div>
       </div>
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">

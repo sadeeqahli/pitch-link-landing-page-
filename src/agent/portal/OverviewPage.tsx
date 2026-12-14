@@ -54,7 +54,7 @@ const OverviewPage: React.FC = () => {
             ].map(([k, v]) => <div key={k as string}><p className="text-3xl font-bold">{v}</p><p className="text-xs text-gray-500 mt-1">{k}</p></div>)}
           </div>
           <p className="text-xs text-gray-500 mt-5 border-t border-[#1A1A1A] pt-4">
-            You earn on paid bookings at every venue your pitch owners list, for life, from the day you link each owner. Owners add their own venues in the PitchLink Host app.
+            You earn your tier's percentage of PitchLink's net revenue on paid bookings at every venue your pitch owners list, for life, from the day you link each owner. Owners add their own venues in the PitchLink Host app.
           </p>
         </div>
 
@@ -64,7 +64,7 @@ const OverviewPage: React.FC = () => {
             <span className="text-4xl font-bold text-brand">{d.tier.rate}%</span>
             <Badge status={d.tier.current} />
           </div>
-          <p className="text-xs text-gray-500 mt-1">of PitchLink's commission on your owners' bookings</p>
+          <p className="text-xs text-gray-500 mt-1">of PitchLink's <strong className="text-gray-300">net revenue</strong> on your owners' paid bookings, after payment processing fees and other charges. Not a percentage of the pitch price.</p>
           {d.tier.next ? (
             <>
               <div className="h-2 rounded-full bg-[#1A1A1A] mt-5 overflow-hidden"><div className="h-full bg-brand rounded-full" style={{ width: `${progress}%` }} /></div>

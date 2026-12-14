@@ -45,7 +45,7 @@ export const OwnersPage: React.FC = () => {
     <>
       <PageTitle
         title="Pitch owners"
-        subtitle="Owners you onboarded. You earn on paid bookings at all their venues for as long as they're linked to you."
+        subtitle="Owners you onboarded. You earn your tier's percentage of PitchLink's net revenue on paid bookings at all their venues for as long as they're linked to you."
         action={<LinkButton to="/agents/portal/owners/link"><UserPlus size={16} /> Link a pitch owner</LinkButton>}
       />
       <div className="flex flex-col sm:flex-row gap-3 mb-4">
@@ -190,7 +190,7 @@ export const LinkOwnerPage: React.FC = () => {
           <p>1. Help the owner download the <span className="text-white">PitchLink Host</span> app and register with their own email. Never register for them or ask for their password.</p>
           <p>2. The owner adds their venues and pitches in the Host app. You don't add venues; every venue they add counts for you.</p>
           <p>3. Link them here within 30 days of them registering. Owners who were already on PitchLink can't be linked.</p>
-          <p>4. From the moment they're linked, you earn on their paid bookings for life, with no end date.</p>
+          <p>4. From the moment they're linked, you earn your tier's percentage of PitchLink's net revenue on their paid bookings for life, with no end date.</p>
         </div>
       </div>
     </>
