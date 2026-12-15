@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
+import HowItWorks from './components/HowItWorks';
 import VisualShowcase from './components/VisualShowcase';
 import Founders from './components/Founders';
 import Reviews from './components/Reviews';
@@ -9,7 +10,11 @@ import Footer from './components/Footer';
 import PaymentVerification from './src/pages/PaymentVerification';
 import AgentNetworkSection from './components/AgentNetworkSection';
 import AgentApp from './src/agent/AgentApp';
-import { PLAYER_FEATURES, OWNER_FEATURES, PLAYER_TESTIMONIALS, OWNER_TESTIMONIALS, ASSETS } from './constants';
+import {
+  PLAYER_TESTIMONIALS,
+  OWNER_TESTIMONIALS,
+  STORE_LINKS,
+} from './constants';
 
 function App() {
   const [isOwnerView, setIsOwnerView] = useState(false);
@@ -42,14 +47,14 @@ function App() {
   }, [currentPath]);
 
   const toggleView = () => {
-    setIsOwnerView(!isOwnerView);
+    setIsOwnerView((prev) => !prev);
   };
 
   const switchToOwnerView = () => {
     setIsOwnerView(true);
   };
 
-  // Simple Router
+  // Preserved Special Routes
   if (currentPath === '/payment-verification') {
     return <PaymentVerification />;
   }
@@ -57,100 +62,103 @@ function App() {
     return <AgentApp />;
   }
 
-  // View Data Configuration
-  const viewData = isOwnerView ? {
-    hero: {
-      badgeText: "For Venue Partners",
-      titleLine1: "MAXIMIZE YOUR",
-      titleLine2: "PITCH POTENTIAL",
-      subtitle: "The all-in-one platform to manage bookings, track revenue, and grow your sports facility business.",
-      appScreenshot: ASSETS.OWNER_APP_SCREENSHOT
-    },
-    features: {
-      list: OWNER_FEATURES,
-      titleNormal: "POWERFUL TOOLS FOR",
-      titleHighlight: "OWNERS",
-      description: "Take control of your venue with our suite of management and analytics tools designed for growth."
-    },
-    showcase: {
-      titleLine1: "MANAGE YOUR",
-      titleLine2: "BUSINESS",
-      titleHighlight: "EFFORTLESSLY",
-      description: "Ditch the paper logs. Accept bookings 24/7, process payments securely, and get insights into your peak hours.",
-      listItems: ['Automated Booking System', 'Secure Wallet & Payouts', 'Business Performance Analytics', 'Verified Partner Badge']
-    },
-    reviews: {
-      list: OWNER_TESTIMONIALS,
-      titleNormal: "PARTNERS TRUST",
-      titleHighlight: "PITCHLINK"
-    }
-  } : {
-    hero: {
-      badgeText: "For Players",
-      titleLine1: "ELEVATE",
-      titleLine2: "YOUR GAME.",
-      subtitle: "Book. Compete. Conquer. The ultimate platform connecting ballers to the best pitches in the city.",
-      appScreenshot: ASSETS.APP_SCREENSHOT
-    },
-    features: {
-      list: PLAYER_FEATURES,
-      titleNormal: "BUILT FOR",
-      titleHighlight: "BALLERS",
-      description: "Everything you need to organize the perfect match, from booking the turf to tracking the score."
-    },
-    showcase: {
-      titleLine1: "FIND YOUR",
-      titleLine2: "PERFECT",
-      titleHighlight: "PITCH",
-      description: "Stop calling venues one by one. With PitchLink, view high-quality photos, check amenities, and secure your slot instantly.",
-      listItems: ['Real-time Availability', 'Transparent Pricing', 'Instant Confirmation', 'Venue Reviews']
-    },
-    reviews: {
-      list: PLAYER_TESTIMONIALS,
-      titleNormal: "PLAYERS LOVE",
-      titleHighlight: "PITCHLINK"
-    }
-  };
+  const appStoreLink = isOwnerView ? STORE_LINKS.OWNER_IOS : STORE_LINKS.PLAYER_IOS;
+  const playStoreLink = isOwnerView ? STORE_LINKS.OWNER_ANDROID : STORE_LINKS.PLAYER_ANDROID;
+
+  const viewData = isOwnerView
+    ? {
+        hero: {
+          badgeText: 'For Venue Partners',
+          titleLine1: 'Run your pitches with',
+          titleLine2: 'complete clarity.',
+          subtitle:
+            'Accept online bookings 24/7, block regular or manual walk-in slots, and track payouts across every pitch you manage.',
+        },
+        showcase: {
+          titleLine1: 'Manage bookings',
+          titleLine2: 'and',
+          titleHighlight: 'manual holds',
+          description:
+            'Replace paper logbooks and WhatsApp guesswork. Lock out recurring academy hours or walk-in bookings in seconds while players book open slots online.',
+          listItems: [
+            'Block Regular & Manual Slots',
+            'Automated 24/7 Bookings',
+            'Multi-Pitch Revenue Analytics',
+            'Direct Bank Payouts',
+          ],
+          ctaLabel: 'Get PitchLink Host',
+        },
+        reviews: {
+          list: OWNER_TESTIMONIALS,
+          titleNormal: 'Partners trust',
+          titleHighlight: 'PitchLink',
+        },
+      }
+    : {
+        hero: {
+          badgeText: 'For Football Players',
+          titleLine1: 'Book verified pitches',
+          titleLine2: 'in seconds.',
+          subtitle:
+            'Discover quality 5-a-side, 7-a-side, and 11-a-side football turfs near you, check real-time slot availability, and confirm your match without phone calls.',
+        },
+        showcase: {
+          titleLine1: 'Find your',
+          titleLine2: 'next',
+          titleHighlight: 'match pitch',
+          description:
+            'Stop calling venues one by one. View surface details, check evening lighting, compare hourly rates, and secure your slot with instant confirmation.',
+          listItems: [
+            'Real-Time Availability',
+            'Transparent Hourly Pricing',
+            'Instant Booking Pass',
+            'Verified Venue Ratings',
+          ],
+          ctaLabel: 'Download PitchLink',
+        },
+        reviews: {
+          list: PLAYER_TESTIMONIALS,
+          titleNormal: 'Players trust',
+          titleHighlight: 'PitchLink',
+        },
+      };
 
   return (
-    <div className="min-h-screen bg-brand-black text-white font-sans selection:bg-brand selection:text-black">
+    <div className="min-h-screen overflow-x-hidden bg-[#0A0F0D] text-[#F3F6F4] font-sans selection:bg-[#22C55E] selection:text-[#0A0F0D]">
       <Navbar isOwnerView={isOwnerView} onToggleView={toggleView} />
-      
+
       <main>
-        <Hero 
+        <Hero
           badgeText={viewData.hero.badgeText}
           titleLine1={viewData.hero.titleLine1}
           titleLine2={viewData.hero.titleLine2}
           subtitle={viewData.hero.subtitle}
-          appScreenshot={viewData.hero.appScreenshot}
-          appStoreLink={isOwnerView ? "https://apps.apple.com/ng/app/pitchlink-host/id6762392155" : "https://apps.apple.com/ng/app/pitchlink/id6762310388"}
-          playStoreLink={isOwnerView ? "https://play.google.com/store/apps/details?id=com.pitchlink.host" : "https://play.google.com/store/apps/details?id=com.sadeeqahli.pitchlink"}
+          isOwnerView={isOwnerView}
+          onSelectAudience={setIsOwnerView}
+          appStoreLink={appStoreLink}
+          playStoreLink={playStoreLink}
         />
-        <Features 
-          features={viewData.features.list}
-          titleNormal={viewData.features.titleNormal}
-          titleHighlight={viewData.features.titleHighlight}
-          description={viewData.features.description}
-        />
-        <VisualShowcase 
+        <Features isOwnerView={isOwnerView} onSelectAudience={setIsOwnerView} />
+        <HowItWorks isOwnerView={isOwnerView} />
+        <VisualShowcase
           titleLine1={viewData.showcase.titleLine1}
           titleLine2={viewData.showcase.titleLine2}
           titleHighlight={viewData.showcase.titleHighlight}
           description={viewData.showcase.description}
           listItems={viewData.showcase.listItems}
+          ctaHref={playStoreLink}
+          ctaLabel={viewData.showcase.ctaLabel}
         />
         <Founders />
         <AgentNetworkSection />
-        <Reviews 
+        <Reviews
           testimonials={viewData.reviews.list}
           titleNormal={viewData.reviews.titleNormal}
           titleHighlight={viewData.reviews.titleHighlight}
         />
       </main>
-      <Footer 
-        onOwnerClick={switchToOwnerView} 
-        playStoreLink={isOwnerView ? "https://play.google.com/store/apps/details?id=com.pitchlink.host" : "https://play.google.com/store/apps/details?id=com.sadeeqahli.pitchlink"}
-      />
+
+      <Footer onOwnerClick={switchToOwnerView} playStoreLink={playStoreLink} />
     </div>
   );
 }

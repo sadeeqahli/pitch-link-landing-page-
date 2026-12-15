@@ -8,6 +8,7 @@ export default defineConfig({
   server: {
     port: 3000,
     host: '0.0.0.0',
+    allowedHosts: true,
     // Agent Portal API calls go to /api/v1 on this server and are forwarded to the
     // backend, so local development needs no CORS setup. Set API_PROXY_TARGET if
     // the backend isn't on http://localhost:3000 (start the backend first; Vite then
@@ -23,8 +24,7 @@ export default defineConfig({
   preview: {
     port: 3000,
     host: '0.0.0.0',
-    allowedHosts: ['pitchlinkapp.net']
-    // OR: allowedHosts: 'all'
+    allowedHosts: true
   },
 
   build: {

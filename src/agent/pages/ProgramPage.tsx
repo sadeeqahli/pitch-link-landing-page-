@@ -1,115 +1,190 @@
 import React from 'react';
-import { ArrowRight, Calculator, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
-import { EXAMPLE, HOW_IT_WORKS, NET_REVENUE_EXPLAINER, RULES } from '../content';
+import { ArrowRight, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
+import { HOW_IT_WORKS, NET_REVENUE_EXPLAINER, RULES } from '../content';
 import { useTiers } from '../tiers';
-import { LinkButton, card, cx, nairaShort } from '../ui';
+import { LinkButton } from '../ui';
 import PublicShell from './PublicShell';
 
-/** /agents — the full programme: how it works, commission, rules. */
+/** /agents — the full programme: how it works, commission tiers, earnings calculation, and rules. */
 const ProgramPage: React.FC = () => {
   const tiers = useTiers();
-  const standard = tiers[0]?.rateValue ?? EXAMPLE.agentRate;
-  const exampleEarnings = Math.round(EXAMPLE.netRevenue * standard) / 100;
+
   return (
-  <PublicShell>
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-10">
-      <p className="text-brand text-xs font-semibold uppercase tracking-widest">PitchLink Agent Network</p>
-      <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mt-3 max-w-3xl">Bring pitch owners to PitchLink. Earn from every paid booking.</h1>
-      <p className="text-gray-400 text-lg font-light mt-5 max-w-2xl">
-        Agents onboard pitch owners to PitchLink. The owner registers in the PitchLink Host app and lists their own venues; you link them to your agent account. For life, you earn a percentage of PitchLink's net revenue from bookings at all their venues, paid into your agent wallet as each booking is paid.
-      </p>
-      <div className="flex flex-wrap gap-3 mt-8">
-        <LinkButton to="/agents/apply">Apply now <ArrowRight size={16} /></LinkButton>
-        <LinkButton to="/agents/login" variant="secondary">Agent sign in</LinkButton>
-      </div>
-    </section>
+    <PublicShell>
+      {/* Hero */}
+      <section className="relative border-b border-[#1E2C25] bg-[#0A0F0D]">
+        <div
+          className="absolute inset-0 pointer-events-none opacity-60"
+          style={{
+            background: 'radial-gradient(ellipse 65% 55% at 20% 0%, rgba(27, 67, 50, 0.45), transparent 70%)',
+          }}
+        />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-14 relative z-10">
+          <p className="text-[#22C55E] text-xs font-semibold uppercase tracking-[0.18em]">
+            PitchLink Agent Network
+          </p>
+          <h1
+            className="text-3xl sm:text-5xl font-bold tracking-tight text-white mt-3 max-w-3xl leading-[1.12]"
+            style={{ textWrap: 'balance' }}
+          >
+            Bring pitch owners to PitchLink. Earn from every paid booking.
+          </h1>
+          <p className="text-[#B6C4BD] text-base sm:text-lg mt-5 max-w-2xl leading-relaxed">
+            Agents onboard pitch owners to PitchLink. Each owner registers in the PitchLink Host app and lists their own venues; you link them to your agent account and earn a percentage of PitchLink's net revenue on every completed, paid booking across all their pitches.
+          </p>
+          <div className="flex flex-wrap items-center gap-3 mt-8">
+            <LinkButton
+              to="/agents/apply"
+              className="bg-[#22C55E] text-[#0A0F0D] hover:bg-[#16A34A] rounded-lg px-6 py-3 font-semibold whitespace-nowrap shrink-0"
+            >
+              Apply to become an agent <ArrowRight size={16} />
+            </LinkButton>
+            <LinkButton
+              to="/agents/login"
+              variant="secondary"
+              className="bg-[#111815] border-[#1E2C25] hover:border-[#22C55E]/50 text-white rounded-lg px-6 py-3 whitespace-nowrap shrink-0"
+            >
+              Agent sign in
+            </LinkButton>
+          </div>
+        </div>
+      </section>
 
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-      <h2 className="text-2xl font-bold mb-6">How it works</h2>
-      <ol className="grid grid-cols-1 md:grid-cols-5 gap-4">
-        {HOW_IT_WORKS.map((s, i) => (
-          <li key={s.title} className={cx(card, 'p-5')}>
-            <span className="text-brand font-bold text-sm">Step {i + 1}</span>
-            <h3 className="font-semibold mt-1">{s.title}</h3>
-            <p className="text-sm text-gray-400 mt-2 leading-relaxed">{s.body}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className={cx(card, 'p-6')}>
-        <h2 className="text-xl font-bold mb-1">Commission</h2>
-        <p className="text-sm text-gray-400 mb-5">Your rate depends on how many of your pitch owners had a paid booking in the last 30 days.</p>
-        <table className="w-full text-sm">
-          <thead className="text-gray-500 text-xs uppercase tracking-wider"><tr><th className="text-left pb-2">Tier</th><th className="text-left pb-2">Active owners</th><th className="text-right pb-2">You earn</th></tr></thead>
-          <tbody className="divide-y divide-[#1A1A1A]">
-            {tiers.map((t) => <tr key={t.name}><td className="py-3 font-semibold">{t.name}</td><td className="py-3 text-gray-400">{t.owners}</td><td className="py-3 text-right text-brand font-bold">{t.rate}</td></tr>)}
-          </tbody>
-        </table>
-        <p className="text-xs text-gray-500 mt-4">Percentages are of PitchLink's net revenue on each paid booking (after payment processing fees and other charges), not of the booking amount or the owner's revenue.</p>
-      </div>
-      <div className={cx(card, 'p-6')}>
-        <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><Calculator size={20} className="text-brand" /> Example month</h2>
-        <dl className="space-y-3 text-sm">
-          {[
-            ["Bookings at your owner's venues", nairaShort(EXAMPLE.gmv)],
-            [`PitchLink commission (${EXAMPLE.platformRate}%)`, nairaShort(EXAMPLE.platformCommission)],
-            ['Less payment processing fees and other charges', `−${nairaShort(EXAMPLE.deductions)}`],
-            ['PitchLink net revenue', nairaShort(EXAMPLE.netRevenue)],
-            [`Your share at ${tiers[0]?.name ?? 'Standard'} tier (${standard}% of net)`, nairaShort(exampleEarnings)],
-          ].map(([k, v], i, rows) => (
-            <div key={k} className={cx('flex justify-between gap-4', i === rows.length - 1 && 'pt-3 border-t border-[#1A1A1A] text-base')}>
-              <dt className="text-gray-400">{k}</dt><dd className={i === rows.length - 1 ? 'text-brand font-bold' : 'font-semibold'}>{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="text-xs text-gray-500 mt-4">Figures are illustrative. Real commission uses the net revenue PitchLink actually records for each paid booking, which varies with fees and venue terms. Refunded or cancelled bookings earn nothing.</p>
-      </div>
-    </section>
-
-    <section id="net-revenue" className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-      <div className={cx(card, 'p-6')}>
-        <h2 className="text-xl font-bold mb-2 flex items-center gap-2"><Info size={20} className="text-brand" /> Understanding your agent commission</h2>
-        <p className="text-sm text-gray-400 leading-relaxed">{NET_REVENUE_EXPLAINER.intro}</p>
-        <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
-          {tiers.map((t) => (
-            <li key={t.name} className="rounded-xl border border-[#1A1A1A] p-4">
-              <p className="font-semibold">{t.name}</p>
-              <p className="text-sm text-gray-400 mt-1"><span className="text-brand font-bold">{t.rate}</span> of PitchLink's net booking revenue</p>
+      {/* How It Works */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-[#1E2C25]">
+        <div className="mb-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#22C55E]">Onboarding Flow</p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2">How it works</h2>
+        </div>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {HOW_IT_WORKS.map((s, i) => (
+            <li
+              key={s.title}
+              className="bg-[#111815] border border-[#1E2C25] rounded-2xl p-5 flex flex-col justify-between"
+            >
+              <div>
+                <span className="font-mono text-xs font-semibold text-[#22C55E] tabular-nums">
+                  0{i + 1}
+                </span>
+                <h3 className="font-semibold text-white mt-2 text-base">{s.title}</h3>
+                <p className="text-sm text-[#A3B3AB] mt-2 leading-relaxed">{s.body}</p>
+              </div>
             </li>
           ))}
-        </ul>
-        <h3 className="font-semibold mt-6">Why your payout isn't a flat percentage of the pitch price</h3>
-        <ol className="mt-3 space-y-3">
-          {NET_REVENUE_EXPLAINER.reasons.map((r, i) => (
-            <li key={r.title} className="text-sm text-gray-400 leading-relaxed"><span className="text-white font-semibold">{i + 1}. {r.title}:</span> {r.body}</li>
-          ))}
         </ol>
-        <p className="text-sm text-gray-300 mt-5">{NET_REVENUE_EXPLAINER.summary}</p>
-        <p className="text-xs text-gray-500 mt-2">{NET_REVENUE_EXPLAINER.example}</p>
-      </div>
-    </section>
+      </section>
 
-    <section id="rules" className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-      <h2 className="text-2xl font-bold mb-2 flex items-center gap-2"><ShieldCheck size={22} className="text-brand" /> Programme rules</h2>
-      <p className="text-gray-400 text-sm mb-6">Every agent agrees to these when applying.</p>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {RULES.map((r) => (
-          <div key={r.title} className={cx(card, 'p-5 flex gap-3')}>
-            <CheckCircle2 size={18} className="text-brand shrink-0 mt-0.5" />
-            <div><h3 className="font-semibold">{r.title}</h3><p className="text-sm text-gray-400 mt-1 leading-relaxed">{r.body}</p></div>
+      {/* Commission Tiers & How Earnings Are Calculated */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-[#1E2C25]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Commission Tiers */}
+          <div className="lg:col-span-5 bg-[#111815] border border-[#1E2C25] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Commission tiers</h2>
+              <p className="text-sm text-[#A3B3AB] leading-relaxed mb-6">
+                Your tier depends on how many of your linked pitch owners have at least one paid booking in the last 30 days.
+              </p>
+              <table className="w-full text-sm">
+                <thead className="text-[#889990] text-xs uppercase tracking-wider border-b border-[#1E2C25]">
+                  <tr>
+                    <th className="text-left pb-3 font-semibold">Tier</th>
+                    <th className="text-left pb-3 font-semibold">Active owners (30d)</th>
+                    <th className="text-right pb-3 font-semibold">Share of net</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#1E2C25]">
+                  {tiers.map((t) => (
+                    <tr key={t.name}>
+                      <td className="py-4 font-semibold text-white">{t.name}</td>
+                      <td className="py-4 text-[#B6C4BD] font-mono tabular-nums">{t.owners}</td>
+                      <td className="py-4 text-right text-[#22C55E] font-bold font-mono tabular-nums text-base">
+                        {t.rate}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-[#889990] mt-6 pt-4 border-t border-[#1E2C25] leading-relaxed">
+              Tiers are evaluated daily based on active linked owners over the trailing 30-day window.
+            </p>
           </div>
-        ))}
-      </div>
-    </section>
 
-    <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 text-center">
-      <h2 className="text-3xl font-bold">Ready to start?</h2>
-      <p className="text-gray-400 mt-2">Applications are reviewed by the PitchLink team. We'll email you the outcome.</p>
-      <LinkButton to="/agents/apply" className="mt-6">Apply to become an agent <ArrowRight size={16} /></LinkButton>
-    </section>
-  </PublicShell>
+          {/* How Earnings Are Calculated */}
+          <div id="net-revenue" className="lg:col-span-7 bg-[#111815] border border-[#1E2C25] rounded-2xl p-6 sm:p-8">
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-2 flex items-center gap-2.5">
+              <Info size={20} className="text-[#22C55E] shrink-0" />
+              How earnings are calculated
+            </h2>
+            <p className="text-sm text-[#B6C4BD] leading-relaxed mb-6">
+              {NET_REVENUE_EXPLAINER.intro}
+            </p>
+
+            <div className="space-y-4">
+              {NET_REVENUE_EXPLAINER.points.map((point, index) => (
+                <div
+                  key={point.title}
+                  className="rounded-xl bg-[#0A0F0D] border border-[#1E2C25] p-4 sm:p-5"
+                >
+                  <h3 className="text-sm font-semibold text-white">
+                    <span className="font-mono text-[#22C55E] mr-2 tabular-nums">0{index + 1}.</span>
+                    {point.title}
+                  </h3>
+                  <p className="text-sm text-[#A3B3AB] mt-1.5 leading-relaxed">{point.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Programme Rules */}
+      <section id="rules" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-[#1E2C25]">
+        <div className="mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
+            <ShieldCheck size={22} className="text-[#22C55E] shrink-0" />
+            Programme rules
+          </h2>
+          <p className="text-[#A3B3AB] text-sm mt-2">
+            Every agent reviews and agrees to these rules when submitting an application.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {RULES.map((r) => (
+            <div key={r.title} className="bg-[#111815] border border-[#1E2C25] rounded-2xl p-5 flex gap-3.5">
+              <CheckCircle2 size={18} className="text-[#22C55E] shrink-0 mt-0.5" />
+              <div>
+                <h3 className="font-semibold text-white text-base">{r.title}</h3>
+                <p className="text-sm text-[#A3B3AB] mt-1 leading-relaxed">{r.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 text-center">
+        <h2 className="text-2xl sm:text-4xl font-bold text-white">Ready to start onboarding pitches?</h2>
+        <p className="text-[#A3B3AB] mt-3 max-w-xl mx-auto text-sm sm:text-base">
+          Applications are reviewed by the PitchLink team. You will receive an email once your agent account is approved.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-7">
+          <LinkButton
+            to="/agents/apply"
+            className="bg-[#22C55E] text-[#0A0F0D] hover:bg-[#16A34A] rounded-lg px-6 py-3 font-semibold whitespace-nowrap shrink-0"
+          >
+            Apply to become an agent <ArrowRight size={16} />
+          </LinkButton>
+          <LinkButton
+            to="/agents/login"
+            variant="secondary"
+            className="bg-[#111815] border-[#1E2C25] hover:border-[#22C55E]/50 text-white rounded-lg px-6 py-3 whitespace-nowrap shrink-0"
+          >
+            Agent sign in
+          </LinkButton>
+        </div>
+      </section>
+    </PublicShell>
   );
 };
 

@@ -1,151 +1,234 @@
-
-import { MapPin, Calendar, Smartphone, ShieldCheck, Headphones, BadgeCheck, BarChart3, Users, Wallet } from 'lucide-react';
+import {
+  MapPin,
+  Calendar,
+  Smartphone,
+  ShieldCheck,
+  Headphones,
+  BadgeCheck,
+  BarChart3,
+  Users,
+  Wallet,
+  Lock,
+  Handshake,
+  TrendingUp,
+  Layers,
+} from 'lucide-react';
 import { FeatureItem, Testimonial } from './types';
+import pitchHeroNight from './src/assets/images/pitch_hero_night_1797352843527.jpg';
+import pitchShowcaseVenue from './src/assets/images/pitch_showcase_venue_1797352840898.jpg';
+import pitchMatchAction from './src/assets/images/pitch_match_action_1797352842840.jpg';
 
-// PLEASE ENSURE THESE FILES EXIST IN YOUR PUBLIC FOLDER
 export const ASSETS = {
-  // 1. Logo - Updated to the provided URL
-  LOGO: "https://i.postimg.cc/9fBXRkS5/E82A553F-F39D-47C2-83D9-353369F353E0.png", 
-  
-  // 2. Hero Background (Futuristic/Neon vibe)
-  HERO_BG: "/hero-bg.jpg", 
-  
-  // 3. App Screenshot (Home Screen view) - Used in the Phone Mockup
-  APP_SCREENSHOT: "https://i.postimg.cc/26mQQN57/IMG-6996.jpg", 
-  
-  // 4. Owner App Screenshot
-  OWNER_APP_SCREENSHOT: "https://i.postimg.cc/QtX8gfZC/IMG-7632.jpg",
+  LOGO: 'https://i.postimg.cc/9fBXRkS5/E82A553F-F39D-47C2-83D9-353369F353E0.png',
+  HERO_BG: pitchHeroNight,
+  SHOWCASE_VENUE: pitchShowcaseVenue,
+  ACTION_IMG: pitchMatchAction,
+  APP_SCREENSHOT: 'https://i.postimg.cc/26mQQN57/IMG-6996.jpg',
+  OWNER_APP_SCREENSHOT: 'https://i.postimg.cc/QtX8gfZC/IMG-7632.jpg',
+  PROMO_VIDEO: '/promo-video.mp4',
+  VIDEO_COVER: '/video-cover.jpg',
+};
 
-  // 5. Advertising Image (Player kicking ball / Cinematic shot) - Used in Visual Showcase
-  AD_IMG: "https://i.postimg.cc/QtPgtPCr/IMG-6561.jpg",
-
-  // 6. Promo Video
-  PROMO_VIDEO: "/promo-video.mp4", // Local promo video
-
-  // 7. Video Cover Image
-  VIDEO_COVER: "/video-cover.jpg"
+export const STORE_LINKS = {
+  PLAYER_IOS: 'https://apps.apple.com/ng/app/pitchlink/id6762310388',
+  PLAYER_ANDROID: 'https://play.google.com/store/apps/details?id=com.sadeeqahli.pitchlink',
+  OWNER_IOS: 'https://apps.apple.com/ng/app/pitchlink-host/id6762392155',
+  OWNER_ANDROID: 'https://play.google.com/store/apps/details?id=com.pitchlink.host',
 };
 
 // --- PLAYER DATA ---
 
 export const PLAYER_FEATURES: FeatureItem[] = [
   {
-    title: "Instant Booking",
-    description: "Find and book available pitches near you in seconds. Real-time availability updates.",
-    icon: Calendar
+    title: 'Instant Booking',
+    description: 'Browse live pitch calendars and lock in your match slot in seconds without phone tag.',
+    icon: Calendar,
   },
   {
-    title: "Nearby Pitches",
-    description: "Geolocation-powered search to find the best 5-a-side and 11-a-side turfs in your area.",
-    icon: MapPin
+    title: 'Nearby Verified Pitches',
+    description: 'Discover vetted 5-a-side, 7-a-side, and 11-a-side turfs near you with transparent hourly rates.',
+    icon: MapPin,
   },
   {
-    title: "24/7 Support",
-    description: "Our dedicated support team is always ready to help you with any questions.",
-    icon: Headphones
+    title: 'Secure In-App Checkout',
+    description: 'Pay safely in the app with instant booking confirmation and digital pass access.',
+    icon: ShieldCheck,
   },
   {
-    title: "Verified Venues",
-    description: "All pitches are verified and rated by our community for quality assurance.",
-    icon: BadgeCheck
+    title: 'Venue Quality Assurance',
+    description: 'Review surface type, floodlights, changing rooms, and community ratings before booking.',
+    icon: BadgeCheck,
   },
   {
-    title: "Secure Payments",
-    description: "Fast and secure in-app payments so you can focus on the game.",
-    icon: ShieldCheck
+    title: 'Live Football & Matchday Feed',
+    description: 'Follow live scores and football updates inside the app while coordinating with your squad.',
+    icon: Smartphone,
   },
   {
-    title: "Live News & Scores",
-    description: "Stay updated with the latest football news and live scores directly in the app.",
-    icon: Smartphone
-  }
+    title: '24/7 Player Support',
+    description: 'Reach our support team any time if weather, rescheduling, or venue access comes up.',
+    icon: Headphones,
+  },
+];
+
+export const PLAYER_STEPS = [
+  {
+    title: 'Find a pitch nearby',
+    description: 'Search by location, turf size, and preferred kickoff window with transparent hourly pricing.',
+  },
+  {
+    title: 'Pick an open time slot',
+    description: 'View real-time availability synced directly with the venue manager’s live calendar.',
+  },
+  {
+    title: 'Confirm & pay securely',
+    description: 'Complete checkout in seconds and receive an instant digital booking confirmation.',
+  },
+  {
+    title: 'Show up & play',
+    description: 'Walk onto a reserved pitch with zero double-bookings or gate confusion.',
+  },
 ];
 
 export const PLAYER_TESTIMONIALS: Testimonial[] = [
   {
-    name: "Emmanuel K.",
-    role: "Team Captain",
-    content: "PitchLink changed how we organize our Sunday league games. Booking a turf has never been this smooth. No more endless phone calls!",
-    avatar: "EK"
+    name: 'Emmanuel K.',
+    role: 'Team Captain',
+    content: 'PitchLink changed how we organize our Sunday league games. Booking a turf has never been this smooth. No more endless phone calls.',
+    avatar: 'EK',
   },
   {
-    name: "Chinedu O.",
-    role: "Casual Player",
-    content: "The geolocation feature is a lifesaver. I found a hidden gem of a pitch just 5 minutes from my office. Highly recommended for any baller.",
-    avatar: "CO"
+    name: 'Chinedu O.',
+    role: 'Casual Player',
+    content: 'The location search is a lifesaver. I found a quality 5-a-side pitch five minutes from my office with confirmed evening lighting.',
+    avatar: 'CO',
   },
   {
-    name: "Sarah T.",
-    role: "League Manager",
-    content: "Managing payments was always a headache until we started using PitchLink. Now everyone pays their share in the app before we even get to the pitch.",
-    avatar: "ST"
+    name: 'Sarah T.',
+    role: 'League Manager',
+    content: 'Collecting fees and locking in pitch hours used to take days. Now our squad books in advance and knows our slot is guaranteed.',
+    avatar: 'ST',
   },
   {
-    name: "David A.",
-    role: "Midfielder",
-    content: "The live news integration keeps me updated on Premier League scores while I'm warming up. It's the ultimate app for football lovers.",
-    avatar: "DA"
-  }
+    name: 'David A.',
+    role: 'Midfielder',
+    content: 'Checking live pitch availability before driving across town saves our entire group time every single week.',
+    avatar: 'DA',
+  },
 ];
 
 // --- OWNER DATA ---
 
 export const OWNER_FEATURES: FeatureItem[] = [
   {
-    title: "Manage Bookings",
-    description: "Accept and manage bookings in real-time. Avoid double-booking and maximize utilization.",
-    icon: Calendar
+    title: 'Block Regular & Manual Slots',
+    description: 'Reserve recurring team sessions, walk-in bookings, or maintenance windows manually so players only see truly open hours.',
+    icon: Lock,
   },
   {
-    title: "Revenue Analytics",
-    description: "Track your earnings, peak hours, and customer trends with our advanced dashboard.",
-    icon: BarChart3
+    title: 'Automated 24/7 Bookings',
+    description: 'Accept online reservations around the clock with live calendar syncing that prevents double-bookings.',
+    icon: Calendar,
   },
   {
-    title: "Secure Payouts",
-    description: "Get paid directly to your bank account with our automated and secure payment system.",
-    icon: Wallet
+    title: 'Revenue & Utilization Analytics',
+    description: 'Track booking volume, peak hours, and multi-pitch revenue from one operational dashboard.',
+    icon: BarChart3,
   },
   {
-    title: "Business Profile",
-    description: "Showcase your turf with high-quality photos, amenities list, and location details.",
-    icon: MapPin
+    title: 'Direct Bank Payouts',
+    description: 'Receive verified booking settlements straight to your facility bank account on schedule.',
+    icon: Wallet,
   },
   {
-    title: "Customer Support",
-    description: "Access our dedicated partner support team 24/7 for any operational issues.",
-    icon: Headphones
+    title: 'Multi-Pitch Facility Profile',
+    description: 'Showcase each pitch with surface specs, lighting, parking, and accurate photos.',
+    icon: MapPin,
   },
   {
-    title: "Community Reach",
-    description: "Get discovered by thousands of active players in your area instantly.",
-    icon: Users
-  }
+    title: 'Player Discovery & Support',
+    description: 'Reach active local squads searching for turf daily, backed by dedicated partner support.',
+    icon: Users,
+  },
+];
+
+export const OWNER_STEPS = [
+  {
+    title: 'Register in PitchLink Host',
+    description: 'Create your venue owner account and add each pitch, surface size, and hourly rate.',
+  },
+  {
+    title: 'Block regular & offline slots',
+    description: 'Lock in recurring club bookings, walk-in holds, or maintenance blocks in seconds.',
+  },
+  {
+    title: 'Go live for online bookings',
+    description: 'Players discover your open slots and pay in-app with automatic calendar confirmation.',
+  },
+  {
+    title: 'Track revenue & receive payouts',
+    description: 'Monitor bookings across every pitch you operate and settle earnings to your bank.',
+  },
 ];
 
 export const OWNER_TESTIMONIALS: Testimonial[] = [
   {
-    name: "Ahmed Musa",
-    role: "Arena Owner",
-    content: "Since listing on PitchLink, our weekday slot bookings have increased by 40%. The dashboard is incredibly easy to use.",
-    avatar: "AM"
+    name: 'Ahmed Musa',
+    role: 'Arena Owner',
+    content: 'Since listing on PitchLink, our weekday slot bookings have increased by 40%. Blocking off our regular academy hours takes seconds.',
+    avatar: 'AM',
   },
   {
-    name: "Tunde B.",
-    role: "Facility Manager",
-    content: "No more phone tag. Players book, we get a notification, and the money is in the bank. It's that simple.",
-    avatar: "TB"
+    name: 'Tunde B.',
+    role: 'Facility Manager',
+    content: 'No more phone tag or paper notebooks. Players book open slots, we lock manual walk-ins cleanly, and payouts arrive on time.',
+    avatar: 'TB',
   },
   {
-    name: "Grace L.",
-    role: "Sports Complex Owner",
-    content: "The analytics helped us realize we needed to open earlier on weekends. Revenue has never been better.",
-    avatar: "GL"
+    name: 'Grace L.',
+    role: 'Sports Complex Owner',
+    content: 'Managing three pitches under one owner account gave us clear visibility into peak hours and off-peak pricing.',
+    avatar: 'GL',
   },
   {
-    name: "Seyi O.",
-    role: "Turf Manager",
-    content: "PitchLink verified our venue and the trust from players skyrocketed. Best business decision we made this year.",
-    avatar: "SO"
-  }
+    name: 'Seyi O.',
+    role: 'Turf Manager',
+    content: 'PitchLink verified our venue and player trust jumped immediately. Best operational upgrade we made this year.',
+    avatar: 'SO',
+  },
+];
+
+// --- AGENT HIGHLIGHTS FOR FEATURES TAB ---
+
+export const AGENT_FEATURES: FeatureItem[] = [
+  {
+    title: 'Onboard New Pitch Owners',
+    description: 'Introduce venue owners who are not yet on PitchLink and guide them through registering in the Host app.',
+    icon: Handshake,
+  },
+  {
+    title: 'Earn 10% to 20% of Net Revenue',
+    description: 'Scale your commission tier from 10% (Standard) to 15% (Growth) and 20% (Elite) based on 30-day active owners.',
+    icon: TrendingUp,
+  },
+  {
+    title: 'All Pitches Per Owner Count',
+    description: 'When a linked pitch owner operates multiple pitches under their account, every paid booking across all of them earns you commission.',
+    icon: Layers,
+  },
+  {
+    title: 'Owner-Verified Attribution',
+    description: 'Link owners securely with a 6-digit email verification code so your attribution is permanently recorded.',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Transparent Wallet & Withdrawals',
+    description: 'Track credited earnings per booking in your agent portal and withdraw to your verified bank account.',
+    icon: Wallet,
+  },
+  {
+    title: 'Lifetime Partner Attribution',
+    description: 'Continue earning on completed, paid bookings across your linked owners’ venues for as long as they remain on PitchLink.',
+    icon: BadgeCheck,
+  },
 ];

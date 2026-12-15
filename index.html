@@ -3,28 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PitchLink - Elevate Your Game</title>
+    <title>PitchLink - Football Pitch Booking &amp; Venue Management</title>
+    <meta name="description" content="The ultimate football pitch booking application. Book verified pitches, manage venues, and grow grassroots football." />
+    <meta property="og:title" content="PitchLink - Football Pitch Booking &amp; Venue Management" />
+    <meta property="og:description" content="The ultimate football pitch booking application. Book verified pitches, manage venues, and grow grassroots football." />
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Updated Favicon to use the provided logo URL -->
     <link rel="icon" type="image/png" href="https://i.postimg.cc/9fBXRkS5/E82A553F-F39D-47C2-83D9-353369F353E0.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <script>
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
-              sans: ['Inter', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
             },
             colors: {
               brand: {
-                DEFAULT: '#0BDA51', // Original App Theme Green
-                dark: '#00A838',
-                glow: '#0BDA51',
-                black: '#050505',
-                surface: '#0A0A0A',
-                border: '#1A1A1A'
+                DEFAULT: '#22C55E',
+                dark: '#16A34A',
+                forest: '#1B4332',
+                pine: '#1F4E3D',
+                glow: '#22C55E',
+                black: '#0A0F0D',
+                surface: '#111815',
+                border: '#1E2C25'
               }
             },
             animation: {
@@ -48,27 +54,31 @@
     <style>
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 80px;
+        scroll-padding-top: 84px;
+        overflow-x: hidden;
       }
       body {
-        background-color: #050505;
-        color: #F3F4F6;
+        background-color: #0A0F0D;
+        color: #F3F6F4;
+        overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
-      /* Custom Scrollbar */
+      h1, h2, h3, h4 {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
       ::-webkit-scrollbar {
         width: 8px;
       }
       ::-webkit-scrollbar-track {
-        background: #050505;
+        background: #0A0F0D;
       }
       ::-webkit-scrollbar-thumb {
-        background: #1A1A1A;
+        background: #1E2C25;
         border-radius: 4px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #0BDA51;
+        background: #22C55E;
       }
     </style>
   </head>

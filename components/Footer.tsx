@@ -1,6 +1,7 @@
 import React from 'react';
 import { ASSETS } from '../constants';
 import { Instagram, Twitter, Facebook, Mail } from 'lucide-react';
+import { linkTo } from '../src/agent/router';
 
 interface FooterProps {
   onOwnerClick: () => void;
@@ -9,78 +10,167 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ onOwnerClick, playStoreLink }) => {
   return (
-    <footer className="bg-[#050505] border-t border-brand-border pt-16 pb-8">
+    <footer className="bg-[#0A0F0D] border-t border-[#1E2C25] pt-16 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
-          
-          <div className="col-span-1 md:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-6">
-                <img src={ASSETS.LOGO} alt="Logo" className="w-8 h-8 object-contain" />
-                <span className="font-semibold text-xl text-white tracking-tight">Pitch<span className="text-brand">Link</span></span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+          <div className="lg:col-span-1">
+            <div className="flex items-center gap-2.5 mb-5">
+              <img
+                src={ASSETS.LOGO}
+                alt="PitchLink"
+                className="w-8 h-8 object-contain"
+                referrerPolicy="no-referrer"
+              />
+              <span className="font-display font-bold text-xl text-white tracking-tight">
+                Pitch<span className="text-[#22C55E]">Link</span>
+              </span>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6 font-light">
-              Connecting football players with the best pitches. Book, play, and track your stats all in one place.
+            <p className="text-[#A3B3AB] text-sm leading-relaxed mb-6">
+              Connecting football players with verified pitches and helping facility owners run automated schedules.
             </p>
-            <div className="flex gap-4">
-                <a href="https://www.instagram.com/pitchlink_app" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-gray-400 hover:border-brand hover:text-brand transition-all">
-                    <Instagram size={18} />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-gray-400 hover:border-brand hover:text-brand transition-all">
-                    <Twitter size={18} />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center text-gray-400 hover:border-brand hover:text-brand transition-all">
-                    <Facebook size={18} />
-                </a>
+            <div className="flex gap-3">
+              <a
+                href="https://www.instagram.com/pitchlink_app"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="PitchLink on Instagram"
+                className="w-10 h-10 rounded-lg bg-[#111815] border border-[#1E2C25] flex items-center justify-center text-[#A3B3AB] hover:border-[#22C55E]/60 hover:text-[#22C55E] transition-colors"
+              >
+                <Instagram size={17} />
+              </a>
+              <a
+                href="https://pitchlinkapp.net"
+                aria-label="PitchLink on X"
+                className="w-10 h-10 rounded-lg bg-[#111815] border border-[#1E2C25] flex items-center justify-center text-[#A3B3AB] hover:border-[#22C55E]/60 hover:text-[#22C55E] transition-colors"
+              >
+                <Twitter size={17} />
+              </a>
+              <a
+                href="https://pitchlinkapp.net"
+                aria-label="PitchLink on Facebook"
+                className="w-10 h-10 rounded-lg bg-[#111815] border border-[#1E2C25] flex items-center justify-center text-[#A3B3AB] hover:border-[#22C55E]/60 hover:text-[#22C55E] transition-colors"
+              >
+                <Facebook size={17} />
+              </a>
             </div>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-6">Product</h4>
-            <ul className="space-y-4 text-sm text-gray-400 font-light">
-                <li><a href="#features" className="hover:text-brand transition-colors">Features</a></li>
-                <li><a href={playStoreLink} target="_blank" rel="noreferrer" className="hover:text-brand transition-colors">Download App</a></li>
-                <li><a href="/agents" className="hover:text-brand transition-colors">Become an Agent</a></li>
-                <li><a href="/agents/login" className="hover:text-brand transition-colors">Agent Sign In</a></li>
-                <li>
-                  <button onClick={(e) => { e.preventDefault(); onOwnerClick(); window.scrollTo({top:0, behavior:'smooth'}); }} className="hover:text-brand transition-colors text-left">
-                    For Venue Owners
-                  </button>
-                </li>
+            <h4 className="text-white font-semibold text-sm mb-5">Product</h4>
+            <ul className="space-y-3.5 text-sm text-[#A3B3AB]">
+              <li>
+                <a href="#features" className="hover:text-[#22C55E] transition-colors">
+                  Features
+                </a>
+              </li>
+              <li>
+                <a href="#how-it-works" className="hover:text-[#22C55E] transition-colors">
+                  How It Works
+                </a>
+              </li>
+              <li>
+                <a
+                  href={playStoreLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#22C55E] transition-colors"
+                >
+                  Download App
+                </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onOwnerClick();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="hover:text-[#22C55E] transition-colors text-left cursor-pointer"
+                >
+                  For Venue Owners
+                </button>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-6">Legal</h4>
-            <ul className="space-y-4 text-sm text-gray-400 font-light">
-                <li><a href="/privacy-policy" className="hover:text-brand transition-colors">Players App Privacy</a></li>
-                <li><a href="/privacy-policy-host" className="hover:text-brand transition-colors">Host App Privacy</a></li>
+            <h4 className="text-white font-semibold text-sm mb-5">Agent Network</h4>
+            <ul className="space-y-3.5 text-sm text-[#A3B3AB]">
+              <li>
+                <a href="/agents" onClick={linkTo('/agents')} className="hover:text-[#22C55E] transition-colors">
+                  Become an Agent
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/agents/apply"
+                  onClick={linkTo('/agents/apply')}
+                  className="hover:text-[#22C55E] transition-colors"
+                >
+                  Apply Now
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/agents/login"
+                  onClick={linkTo('/agents/login')}
+                  className="hover:text-[#22C55E] transition-colors"
+                >
+                  Agent Sign In
+                </a>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-6">Company</h4>
-            <ul className="space-y-4 text-sm text-gray-400 font-light">
-                <li><a href="/about-us.html" className="hover:text-brand transition-colors">About Us</a></li>
-                <li><a href="/careers.html" className="hover:text-brand transition-colors">Careers</a></li>
-                <li><a href="/blog.html" className="hover:text-brand transition-colors">Blog</a></li>
-                <li><a href="mailto:pitchlinkapp@gmail.com" className="hover:text-brand transition-colors">Contact</a></li>
+            <h4 className="text-white font-semibold text-sm mb-5">Company &amp; Legal</h4>
+            <ul className="space-y-3.5 text-sm text-[#A3B3AB]">
+              <li>
+                <a href="/about-us.html" className="hover:text-[#22C55E] transition-colors">
+                  About Us
+                </a>
+              </li>
+              <li>
+                <a href="/careers.html" className="hover:text-[#22C55E] transition-colors">
+                  Careers
+                </a>
+              </li>
+              <li>
+                <a href="/blog.html" className="hover:text-[#22C55E] transition-colors">
+                  Blog
+                </a>
+              </li>
+              <li>
+                <a href="/privacy-policy" className="hover:text-[#22C55E] transition-colors">
+                  Players Privacy
+                </a>
+              </li>
+              <li>
+                <a href="/privacy-policy-host" className="hover:text-[#22C55E] transition-colors">
+                  Host Privacy
+                </a>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-6">Contact Us</h4>
-            <div className="space-y-4 text-sm text-gray-400 font-light">
-                <div className="flex items-center gap-3">
-                    <Mail size={16} className="text-brand" />
-                    <span className="lowercase hover:text-brand transition-colors cursor-pointer">pitchlinkapp@gmail.com</span>
-                </div>
-                <p>Available Worldwide</p>
+            <h4 className="text-white font-semibold text-sm mb-5">Contact</h4>
+            <div className="space-y-3.5 text-sm text-[#A3B3AB]">
+              <a
+                href="mailto:pitchlinkapp@gmail.com"
+                className="flex items-center gap-2.5 hover:text-[#22C55E] transition-colors break-all"
+              >
+                <Mail size={15} className="text-[#22C55E] shrink-0" />
+                <span>pitchlinkapp@gmail.com</span>
+              </a>
+              <p className="text-xs text-[#889990]">pitchlinkapp.net</p>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-brand-border pt-8 text-center text-gray-500 text-sm font-light">
-            <p>&copy; {new Date().getFullYear()} PitchLink. All rights reserved.</p>
+        <div className="border-t border-[#1E2C25] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#889990]">
+          <p>&copy; {new Date().getFullYear()} PitchLink. All rights reserved.</p>
+          <p>Built for players, pitch owners, and venue agents.</p>
         </div>
       </div>
     </footer>
