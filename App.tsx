@@ -7,10 +7,12 @@ import VisualShowcase from './components/VisualShowcase';
 import Founders from './components/Founders';
 import Reviews from './components/Reviews';
 import Footer from './components/Footer';
+import VideoPlayer from './components/VideoPlayer';
 import PaymentVerification from './src/pages/PaymentVerification';
 import AgentNetworkSection from './components/AgentNetworkSection';
 import AgentApp from './src/agent/AgentApp';
 import {
+  ASSETS,
   PLAYER_TESTIMONIALS,
   OWNER_TESTIMONIALS,
   STORE_LINKS,
@@ -139,6 +141,34 @@ function App() {
           playStoreLink={playStoreLink}
         />
         <Features isOwnerView={isOwnerView} onSelectAudience={setIsOwnerView} />
+
+        {/* Dedicated Promo Video Showcase */}
+        <section
+          id="film"
+          className="py-20 lg:py-24 bg-[#0A0F0D] border-t border-[#1E2C25] scroll-mt-24"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#22C55E] mb-3">
+                  See PitchLink in Action
+                </p>
+                <h2
+                  className="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight"
+                  style={{ textWrap: 'balance' }}
+                >
+                  Built for matchday speed and{' '}
+                  <span className="text-[#22C55E]">venue control</span>
+                </h2>
+              </div>
+              <p className="text-sm sm:text-base text-[#B6C4BD] max-w-md leading-relaxed">
+                Watch how players reserve verified turfs in seconds while pitch owners manage schedules, manual holds, and payouts in real time.
+              </p>
+            </div>
+            <VideoPlayer videoSrc={ASSETS.PROMO_VIDEO} posterSrc={ASSETS.VIDEO_COVER} />
+          </div>
+        </section>
+
         <HowItWorks isOwnerView={isOwnerView} />
         <VisualShowcase
           titleLine1={viewData.showcase.titleLine1}

@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { ASSETS } from '../constants';
 import { linkTo, navigate } from '../src/agent/router';
 
@@ -12,6 +12,9 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isLegalOpen, setIsLegalOpen] = useState(false);
+  const [isMobileLegalOpen, setIsMobileLegalOpen] = useState(false);
+  const legalMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let ticking = false;
@@ -29,6 +32,25 @@ const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Close desktop Legal dropdown on outside click or Escape
+  useEffect(() => {
+    if (!isLegalOpen) return;
+    const onMouseDown = (e: MouseEvent) => {
+      if (legalMenuRef.current && !legalMenuRef.current.contains(e.target as Node)) {
+        setIsLegalOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsLegalOpen(false);
+    };
+    document.addEventListener('mousedown', onMouseDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onMouseDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isLegalOpen]);
 
   // Lock background scroll while the mobile drawer is open
   useEffect(() => {
@@ -68,6 +90,7 @@ const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
     closeMobile = false
   ) => {
     e.preventDefault();
+    setIsLegalOpen(false);
     if (closeMobile) {
       setIsMobileMenuOpen(false);
       document.body.style.overflow = '';
@@ -78,108 +101,155 @@ const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
   };
 
   const scrollToTop = () => {
+    setIsLegalOpen(false);
     setIsMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
-        isScrolled || isMobileMenuOpen
-          ? 'bg-[#0A0F0D]/95 backdrop-blur-md border-b border-[#1E2C25]'
-          : 'bg-[#0A0F0D]/70 backdrop-blur-sm border-b border-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-8 h-20">
-          {/* Zone 1: Brand Wordmark */}
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTop();
-            }}
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E] rounded-lg"
-          >
-            <img
-              src={ASSETS.LOGO}
-              alt="PitchLink"
-              width={36}
-              height={36}
-              className="w-9 h-9 object-contain"
-              referrerPolicy="no-referrer"
-            />
-            <span className="font-display font-bold text-xl tracking-tight text-white">
-              Pitch<span className="text-[#22C55E]">Link</span>
-            </span>
-          </a>
-
-          {/* Zone 2: Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#B6C4BD]">
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+          isScrolled || isMobileMenuOpen
+            ? 'bg-[#0A0F0D]/95 backdrop-blur-md border-b border-[#1E2C25]'
+            : 'bg-[#0A0F0D]/80 backdrop-blur-sm border-b border-transparent'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-6 h-20">
+            {/* Zone 1: Brand Wordmark */}
             <a
-              href="#features"
-              onClick={(e) => handleNavClick(e, 'features')}
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              Features
-            </a>
-            <a
-              href="#how-it-works"
-              onClick={(e) => handleNavClick(e, 'how-it-works')}
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              How It Works
-            </a>
-            <a
-              href="#showcase"
-              onClick={(e) => handleNavClick(e, 'showcase')}
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              Venues
-            </a>
-            <a
-              href="#reviews"
-              onClick={(e) => handleNavClick(e, 'reviews')}
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              Reviews
-            </a>
-            <a
-              href="#agents"
-              onClick={(e) => handleNavClick(e, 'agents')}
-              className="hover:text-[#22C55E] transition-colors whitespace-nowrap shrink-0"
-            >
-              Become an Agent
-            </a>
-          </nav>
-
-          {/* Zone 3: Primary Action & Mobile Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                onToggleView();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTop();
               }}
-              className="hidden lg:inline-flex items-center justify-center bg-[#22C55E] hover:bg-[#16A34A] text-[#0A0F0D] px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E] rounded-lg"
             >
-              {isOwnerView ? 'For Players' : 'Pitch Owners'}
-            </button>
+              <img
+                src={ASSETS.LOGO}
+                alt="PitchLink"
+                width={36}
+                height={36}
+                className="w-9 h-9 object-contain"
+                referrerPolicy="no-referrer"
+              />
+              <span className="font-display font-bold text-xl tracking-tight text-white">
+                Pitch<span className="text-[#22C55E]">Link</span>
+              </span>
+            </a>
 
-            <button
-              type="button"
-              aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={isMobileMenuOpen}
-              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#1E2C25] bg-[#111815] text-white hover:border-[#22C55E]/50 transition-colors"
-            >
-              {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+            {/* Zone 2: Desktop Navigation Links */}
+            <nav className="hidden md:flex items-center gap-4 lg:gap-7 text-xs lg:text-sm font-medium text-[#B6C4BD]">
+              <a
+                href="#features"
+                onClick={(e) => handleNavClick(e, 'features')}
+                className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+              >
+                Features
+              </a>
+              <a
+                href="#how-it-works"
+                onClick={(e) => handleNavClick(e, 'how-it-works')}
+                className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+              >
+                How It Works
+              </a>
+              <a
+                href="#showcase"
+                onClick={(e) => handleNavClick(e, 'showcase')}
+                className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+              >
+                Venues
+              </a>
+              <a
+                href="#reviews"
+                onClick={(e) => handleNavClick(e, 'reviews')}
+                className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+              >
+                Reviews
+              </a>
+              <a
+                href="#agents"
+                onClick={(e) => handleNavClick(e, 'agents')}
+                className="hover:text-[#22C55E] transition-colors whitespace-nowrap shrink-0"
+              >
+                Become an Agent
+              </a>
+
+              {/* Click-to-toggle Legal Dropdown */}
+              <div ref={legalMenuRef} className="relative">
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={isLegalOpen}
+                  onClick={() => setIsLegalOpen((prev) => !prev)}
+                  className={`hover:text-white transition-colors flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer py-2 ${
+                    isLegalOpen ? 'text-white' : ''
+                  }`}
+                >
+                  <span>Legal</span>
+                  <ChevronDown
+                    size={14}
+                    className={`transition-transform duration-150 ${isLegalOpen ? 'rotate-180 text-[#22C55E]' : ''}`}
+                  />
+                </button>
+
+                {isLegalOpen && (
+                  <div
+                    role="menu"
+                    className="absolute right-0 mt-1 w-48 bg-[#111815] border border-[#1E2C25] rounded-xl shadow-2xl py-1 z-50"
+                  >
+                    <a
+                      role="menuitem"
+                      href="/privacy-policy"
+                      onClick={() => setIsLegalOpen(false)}
+                      className="block px-4 py-2.5 text-sm text-[#B6C4BD] hover:text-[#22C55E] hover:bg-[#0A0F0D] transition-colors"
+                    >
+                      Players Privacy
+                    </a>
+                    <a
+                      role="menuitem"
+                      href="/privacy-policy-host"
+                      onClick={() => setIsLegalOpen(false)}
+                      className="block px-4 py-2.5 text-sm text-[#B6C4BD] hover:text-[#22C55E] hover:bg-[#0A0F0D] transition-colors"
+                    >
+                      Host Privacy
+                    </a>
+                  </div>
+                )}
+              </div>
+            </nav>
+
+            {/* Zone 3: Primary Action & Mobile Toggle */}
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsLegalOpen(false);
+                  onToggleView();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hidden md:inline-flex items-center justify-center bg-[#22C55E] hover:bg-[#16A34A] text-[#0A0F0D] px-4 lg:px-5 py-2.5 rounded-lg font-semibold text-xs lg:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                {isOwnerView ? 'For Players' : 'Pitch Owners'}
+              </button>
+
+              <button
+                type="button"
+                aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={isMobileMenuOpen}
+                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#1E2C25] bg-[#111815] text-white hover:border-[#22C55E]/50 transition-colors cursor-pointer"
+              >
+                {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (rendered outside <header> so backdrop-blur never traps fixed height) */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -187,7 +257,7 @@ const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="lg:hidden fixed inset-x-0 top-20 bottom-0 z-40 bg-[#0A0F0D] border-t border-[#1E2C25] overflow-y-auto"
+            className="md:hidden fixed inset-x-0 top-20 bottom-0 z-40 bg-[#0A0F0D] border-t border-[#1E2C25] overflow-y-auto"
           >
             <div className="px-5 py-6 space-y-6">
               <nav className="flex flex-col space-y-1">
@@ -229,8 +299,8 @@ const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
                 </a>
               </nav>
 
-              <div className="pt-4 border-t border-[#1E2C25] space-y-2">
-                <p className="px-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#889990]">
+              <div className="pt-4 border-t border-[#1E2C25] space-y-1">
+                <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#889990]">
                   Agent Network
                 </p>
                 <a
@@ -265,25 +335,41 @@ const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
                 </a>
               </div>
 
-              <div className="pt-4 border-t border-[#1E2C25] space-y-2">
-                <p className="px-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#889990]">
-                  Legal
-                </p>
-                <a
-                  href="/privacy-policy"
-                  className="min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-[#B6C4BD] hover:bg-[#111815] hover:text-white transition-colors"
+              {/* Click-to-expand Legal Dropdown in Mobile Menu */}
+              <div className="pt-4 border-t border-[#1E2C25]">
+                <button
+                  type="button"
+                  aria-expanded={isMobileLegalOpen}
+                  onClick={() => setIsMobileLegalOpen((prev) => !prev)}
+                  className="w-full min-h-[44px] flex items-center justify-between px-3 rounded-lg text-sm font-semibold text-[#B6C4BD] hover:bg-[#111815] hover:text-white transition-colors cursor-pointer"
                 >
-                  Players Privacy
-                </a>
-                <a
-                  href="/privacy-policy-host"
-                  className="min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-[#B6C4BD] hover:bg-[#111815] hover:text-white transition-colors"
-                >
-                  Host Privacy
-                </a>
+                  <span>Legal</span>
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-150 ${isMobileLegalOpen ? 'rotate-180 text-[#22C55E]' : ''}`}
+                  />
+                </button>
+                {isMobileLegalOpen && (
+                  <div className="mt-1 space-y-1 pl-3">
+                    <a
+                      href="/privacy-policy"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-[#A3B3AB] hover:bg-[#111815] hover:text-[#22C55E] transition-colors"
+                    >
+                      Players Privacy
+                    </a>
+                    <a
+                      href="/privacy-policy-host"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-[#A3B3AB] hover:bg-[#111815] hover:text-[#22C55E] transition-colors"
+                    >
+                      Host Privacy
+                    </a>
+                  </div>
+                )}
               </div>
 
-              <div className="pt-2 space-y-3">
+              <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -291,7 +377,7 @@ const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
                     setIsMobileMenuOpen(false);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="w-full min-h-[48px] bg-[#22C55E] hover:bg-[#16A34A] text-[#0A0F0D] px-4 py-3 rounded-xl font-semibold text-sm transition-colors"
+                  className="w-full min-h-[48px] bg-[#22C55E] hover:bg-[#16A34A] text-[#0A0F0D] px-4 py-3 rounded-xl font-semibold text-sm transition-colors cursor-pointer"
                 >
                   {isOwnerView ? 'Switch to Player View' : 'Switch to Pitch Owners'}
                 </button>
@@ -300,7 +386,7 @@ const Navbar: React.FC<NavbarProps> = ({ isOwnerView, onToggleView }) => {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 };
 

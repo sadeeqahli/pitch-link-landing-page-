@@ -30,7 +30,7 @@ const Footer: React.FC<FooterProps> = ({ onOwnerClick, playStoreLink }) => {
             </p>
             <div className="flex gap-3">
               <a
-                href="https://www.instagram.com/pitchlink_app"
+                href="https://www.instagram.com/pitchlink.app?jplx=MTEydXhyOGRjaXpiaQ=="
                 target="_blank"
                 rel="noreferrer"
                 aria-label="PitchLink on Instagram"
